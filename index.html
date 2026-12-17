@@ -24,7 +24,6 @@
       touch-action: none;
     }
 
-    /* تسميات الأبعاد التفصيلية على المجسم والبيئة */
     #labels-layer {
       position: fixed;
       inset: 0;
@@ -46,11 +45,8 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
       font-variant-numeric: tabular-nums;
     }
-    body.hide-labels #labels-layer {
-      display: none;
-    }
+    body.hide-labels #labels-layer { display: none; }
 
-    /* الشريط العلوي */
     .topbar {
       position: fixed;
       top: 10px;
@@ -68,7 +64,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-width: 530px;
+      max-width: 540px;
       pointer-events: none;
     }
     .title-box {
@@ -80,17 +76,8 @@
       pointer-events: auto;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
-    .title-box h1 {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #1c1917;
-    }
-    .title-box p {
-      font-size: 11.5px;
-      color: #44403c;
-      margin-top: 2px;
-      line-height: 1.45;
-    }
+    .title-box h1 { font-size: 14.5px; font-weight: 800; color: #1c1917; }
+    .title-box p { font-size: 11.5px; color: #44403c; margin-top: 2px; line-height: 1.45; }
 
     .views-box {
       background: rgba(34, 30, 27, 0.90);
@@ -111,23 +98,11 @@
       padding: 5px 9px;
       font-size: 11.5px;
       cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease;
     }
-    .view-btn:hover {
-      background: rgba(20, 184, 166, 0.25);
-      border-color: #2dd4bf;
-    }
-    .view-btn.active {
-      background: #0f766e;
-      border-color: #5eead4;
-      font-weight: 700;
-    }
-    .view-btn.cutaway-btn.active {
-      background: #b45309;
-      border-color: #fbbf24;
-    }
+    .view-btn:hover { background: rgba(20, 184, 166, 0.25); border-color: #2dd4bf; }
+    .view-btn.active { background: #0f766e; border-color: #5eead4; font-weight: 700; }
+    .view-btn.cutaway-btn.active { background: #b45309; border-color: #fbbf24; }
 
-    /* لوحة السلايدرات والتحكم */
     .controls-panel {
       background: rgba(250, 246, 238, 0.95);
       color: #1c1917;
@@ -147,22 +122,9 @@
       margin-bottom: 2px;
       color: #292524;
     }
-    .control-row strong {
-      color: #b45309;
-      font-variant-numeric: tabular-nums;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: #c2410c;
-      cursor: pointer;
-      margin-bottom: 7px;
-    }
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      margin-top: 2px;
-    }
+    .control-row strong { color: #b45309; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: #c2410c; cursor: pointer; margin-bottom: 7px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 2px; }
     button.action-btn {
       background: #e7e2d8;
       color: #1c1917;
@@ -173,13 +135,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    button.action-btn.active {
-      background: #c2410c;
-      color: #fff;
-      border-color: #9a3412;
-    }
+    button.action-btn.active { background: #c2410c; color: #fff; border-color: #9a3412; }
 
-    /* الشريط السفلي والبطاقات */
     .cards-bar {
       position: fixed;
       bottom: 10px;
@@ -191,12 +148,7 @@
       gap: 7px;
       pointer-events: none;
     }
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      pointer-events: auto;
-    }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
     .chip-btn {
       background: rgba(34, 30, 27, 0.90);
       backdrop-filter: blur(10px);
@@ -207,11 +159,7 @@
       color: #f5f5f4;
       cursor: pointer;
     }
-    .chip-btn.active {
-      background: #b45309;
-      border-color: #fcd34d;
-      font-weight: 600;
-    }
+    .chip-btn.active { background: #b45309; border-color: #fcd34d; font-weight: 600; }
     .info-card {
       display: none;
       background: rgba(250, 246, 238, 0.97);
@@ -224,16 +172,8 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
     .info-card.open { display: block; }
-    .info-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 5px;
-    }
-    .info-header h2 {
-      font-size: 14px;
-      color: #9a3412;
-    }
+    .info-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .info-header h2 { font-size: 14px; color: #9a3412; }
     .close-btn {
       background: #e7e2d8;
       color: #1c1917;
@@ -243,11 +183,7 @@
       border-radius: 7px;
       cursor: pointer;
     }
-    .info-card p {
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: #292524;
-    }
+    .info-card p { font-size: 12.5px; line-height: 1.6; color: #292524; }
   </style>
 </head>
 <body>
@@ -258,7 +194,7 @@
     <div class="left-stack">
       <div class="title-box">
         <h1>بيت خلف — رام الله (نموذج معماري 3D والبيئة المحيطة)</h1>
-        <p>أبعاد تفصيلية، مصاطب حجرية مدرّجة، ساحة وأشجار محيطة، قرميد بأضلاعه، درابزين، مدخلان، وباب داخلي واحد</p>
+        <p>حجر رام الله بمداميكه، برندة ودرج حرّ بلا تداخل مع الشبابيك، مدخل علوي وسفلي، 3 شبابيك يمين و3 يسار، وباب داخلي واحد</p>
       </div>
 
       <div class="views-box">
@@ -315,8 +251,8 @@
 
     <div class="chips-row">
       <button class="chip-btn" data-part="site" type="button">البيئة والمصاطب والأشجار</button>
-      <button class="chip-btn" data-part="facade" type="button">الواجهة والحجر والمداميك</button>
-      <button class="chip-btn" data-part="balcony" type="button">البرندة والمدخلان والدرابزين</button>
+      <button class="chip-btn" data-part="facade" type="button">حجر رام الله والمداميك</button>
+      <button class="chip-btn" data-part="balcony" type="button">البرندة والدرج والمدخلان</button>
       <button class="chip-btn" data-part="windows" type="button">الشبابيك المحيطة بالبيت</button>
       <button class="chip-btn" data-part="interior" type="button">التقسيم الداخلي والباب الواحد</button>
       <button class="chip-btn" data-part="roof" type="button">سقف القرميد والعلية</button>
@@ -343,12 +279,7 @@
     scene.background = new THREE.Color("#cfd8dc");
     scene.fog = new THREE.FogExp2("#cfd8dc", 0.01);
 
-    const camera = new THREE.PerspectiveCamera(
-      44,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      180
-    );
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 180);
     const defaultCamPos = new THREE.Vector3(17.5, 12.2, 21);
     const defaultTarget = new THREE.Vector3(0, 3.2, 0.5);
     camera.position.copy(defaultCamPos);
@@ -368,7 +299,6 @@
     controls.minDistance = 3;
     controls.maxDistance = 52;
 
-    // إضاءة الشمس والظلال
     const hemiLight = new THREE.HemisphereLight("#ffffff", "#78716c", 1.25);
     scene.add(hemiLight);
 
@@ -390,48 +320,61 @@
     );
     scene.add(sunDisc);
 
-    // نسيج إجرائي لمداميك الحجر المنحوت
-    function makeStoneCourseTexture(baseHex, mortarHex, rows = 8) {
+    // نسيج إجرائي أكثر تفصيلاً لمداميك الحجر الجيري الفلسطيني
+    function makeStoneTexture(baseHex, mortarHex, rows = 9, cols = 5, roughnessNoise = 18) {
       const c = document.createElement("canvas");
-      c.width = 256;
-      c.height = 256;
+      c.width = 512;
+      c.height = 512;
       const ctx = c.getContext("2d");
+
       ctx.fillStyle = baseHex;
-      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillRect(0, 0, 512, 512);
 
-      ctx.strokeStyle = mortarHex;
-      ctx.lineWidth = 3;
-      const rowH = 256 / rows;
-      for (let r = 0; r <= rows; r++) {
+      // حبيبات وملمس حجري خفيف
+      for (let i = 0; i < 3200; i++) {
+        const x = (i * 73) % 512;
+        const y = (i * 137) % 512;
+        const delta = ((i % 2 === 0 ? 1 : -1) * (i % roughnessNoise));
+        ctx.fillStyle = delta > 0
+          ? `rgba(255,250,240,${delta / 180})`
+          : `rgba(45,35,25,${Math.abs(delta) / 180})`;
+        ctx.fillRect(x, y, 3, 3);
+      }
+
+      const rowH = 512 / rows;
+      const colW = 512 / cols;
+
+      for (let r = 0; r < rows; r++) {
         const y = r * rowH;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(256, y);
-        ctx.stroke();
+        const offset = (r % 2) * (colW * 0.5);
 
-        const cols = 4;
-        const offset = (r % 2) * (128 / cols);
-        for (let col = 0; col <= cols; col++) {
-          const x = (col * (256 / cols) + offset) % 256;
-          ctx.beginPath();
-          ctx.moveTo(x, y);
-          ctx.lineTo(x, y + rowH);
-          ctx.stroke();
+        for (let col = -1; col <= cols; col++) {
+          const x = col * colW + offset;
+          // تباين خفيف بين حجر وآخر
+          const shade = (((r * 7 + col * 13) % 5) - 2) * 5;
+          ctx.fillStyle = shade > 0
+            ? `rgba(255,248,232,${shade / 90})`
+            : `rgba(60,45,30,${Math.abs(shade) / 90})`;
+          ctx.fillRect(x + 2, y + 2, colW - 4, rowH - 4);
+
+          ctx.strokeStyle = mortarHex;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(x + 1, y + 1, colW - 2, rowH - 2);
         }
       }
+
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(3, 1);
+      tex.repeat.set(3, 1.5);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
 
-    // الخامات
     const terrainMat = new THREE.MeshStandardMaterial({ color: "#9b8e78", roughness: 0.96 });
     const dryGrassMat = new THREE.MeshStandardMaterial({ color: "#a5966c", roughness: 0.94 });
     const terraceStoneMat = new THREE.MeshStandardMaterial({
-      map: makeStoneCourseTexture("#b39b78", "#857053", 5),
+      map: makeStoneTexture("#b39b78", "#7d684c", 6, 5, 16),
       roughness: 0.92
     });
     const yardPavingMat = new THREE.MeshStandardMaterial({ color: "#c2b49e", roughness: 0.86 });
@@ -439,12 +382,13 @@
     const cypressMat = new THREE.MeshStandardMaterial({ color: "#3b593b", roughness: 0.85 });
     const pineMat = new THREE.MeshStandardMaterial({ color: "#4c6b45", roughness: 0.85 });
 
+    // حجر الطابق السفلي خشن المداميك وحجر الطابق العلوي مشذّب
     const lowerStoneMat = new THREE.MeshStandardMaterial({
-      map: makeStoneCourseTexture("#bfa47e", "#8f7758", 7),
-      roughness: 0.9
+      map: makeStoneTexture("#b89c74", "#7e6546", 8, 4, 22),
+      roughness: 0.92
     });
     const upperStoneMat = new THREE.MeshStandardMaterial({
-      map: makeStoneCourseTexture("#d8c1a0", "#a68e6e", 8),
+      map: makeStoneTexture("#d6be9b", "#9b8262", 10, 6, 14),
       roughness: 0.78
     });
     const beltStoneMat = new THREE.MeshStandardMaterial({ color: "#efe6d8", roughness: 0.65 });
@@ -490,7 +434,6 @@
       });
     }
 
-    // بناء شجرة سرو أو صنوبر مفصلة
     function createTree(x, y, z, scale = 1, type = "cypress") {
       const tree = new THREE.Group();
       const trunkH = 1.3 * scale;
@@ -524,7 +467,6 @@
       return tree;
     }
 
-    // بناء البيئة المحيطة (مصاطب حجرية مدرجة، ساحة، جدار منخفض، عشب، وأشجار)
     function buildEnvironment() {
       while (envGroup.children.length > 0) {
         const obj = envGroup.children[0];
@@ -534,30 +476,25 @@
         envGroup.remove(obj);
       }
 
-      // الأرضية الترابية الواسعة
       const baseGround = new THREE.Mesh(new THREE.PlaneGeometry(110, 110), terrainMat);
       baseGround.rotation.x = -Math.PI / 2;
       baseGround.receiveShadow = true;
       envGroup.add(baseGround);
 
-      // مصطبة حجرية خلفية ومرتفعة قليلاً لمحاكاة التلة
       const upperTerrace = new THREE.Mesh(new THREE.BoxGeometry(26, 0.65, 11), terraceStoneMat);
       upperTerrace.position.set(0, 0.325, -8.5);
       envGroup.add(upperTerrace);
 
-      // ساحة أمامية مبلطة بحجر فاتح
       const frontYard = new THREE.Mesh(new THREE.BoxGeometry(19.5, 0.14, 15.5), yardPavingMat);
       frontYard.position.set(0, 0.07, 1.2);
       envGroup.add(frontYard);
 
-      // درجات وصول أمام الساحة
       for (let s = 0; s < 3; s++) {
         const step = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.12, 0.45), terraceStoneMat);
         step.position.set(0, 0.06 + s * 0.04, 8.95 + s * 0.35);
         envGroup.add(step);
       }
 
-      // جدار حجري محيطي منخفض يحدد الساحة الجانبية والخلفية
       const lowWallBack = new THREE.Mesh(new THREE.BoxGeometry(25.5, 0.85, 0.45), terraceStoneMat);
       lowWallBack.position.set(0, 0.95, -13.8);
       envGroup.add(lowWallBack);
@@ -570,7 +507,6 @@
       lowWallRight.position.set(10.2, 0.38, 1.0);
       envGroup.add(lowWallRight);
 
-      // كتل عشب جاف / شجيرات منخفضة حول الحواف
       const grassCoords = [
         [-11.8, 0.12, 6.2, 2.4, 1.8],
         [11.6, 0.12, 5.5, 2.6, 2.0],
@@ -585,7 +521,6 @@
         envGroup.add(patch);
       });
 
-      // أشجار السرو والصنوبر المحيطة بالمبنى والمصطبة
       const treesData = [
         [-11.5, 0.65, -9.8, 1.15, "cypress"],
         [-8.6, 0.65, -11.2, 1.0, "pine"],
@@ -836,12 +771,11 @@
       const totalH = (0.35 + floorH * 2 + 0.22 + 0.24 + 2.85).toFixed(2);
 
       const items = [
-        { text: `عرض الواجهة: ${totalW.toFixed(1)} م`, pos: new THREE.Vector3(0, 0.35, totalD / 2 + 3.1) },
+        { text: `عرض الواجهة: ${totalW.toFixed(1)} م`, pos: new THREE.Vector3(0, 0.35, totalD / 2 + 3.2) },
         { text: `البرندة: ${balconyW.toFixed(1)} × 2.6 م`, pos: new THREE.Vector3(0, 0.35 + floorH + 0.35, totalD / 2 + 2.5) },
         { text: `عمق المبنى: ${totalD.toFixed(1)} م`, pos: new THREE.Vector3(totalW / 2 + 1.6, 0.35, 0) },
         { text: `الليوان: ${liwanW.toFixed(1)} م`, pos: new THREE.Vector3(0, 0.35 + floorH + 1.35, totalD / 2 + 0.5) },
-        { text: `الطابق: ${floorH.toFixed(1)} م • الكلي: ${totalH} م`, pos: new THREE.Vector3(-totalW / 2 - 1.5, 0.35 + floorH * 1.45, 0) },
-        { text: `الساحة والمصطبة: 19.5 × 15.5 م`, pos: new THREE.Vector3(8.5, 0.2, 6.2) }
+        { text: `الطابق: ${floorH.toFixed(1)} م • الكلي: ${totalH} م`, pos: new THREE.Vector3(-totalW / 2 - 1.5, 0.35 + floorH * 1.45, 0) }
       ];
 
       labelAnchors = items.map((item) => {
@@ -930,11 +864,10 @@
 
       const lowerDoorH = Math.min(2.1, floorH * 0.72);
       const lowerDoor = new THREE.Mesh(new THREE.BoxGeometry(1.15, lowerDoorH, 0.16), woodDoorMat);
-      lowerDoor.position.set(1.6, 0.35 + lowerDoorH / 2, zFront + 0.02);
+      lowerDoor.position.set(0, 0.35 + lowerDoorH / 2, zFront + 0.02);
       houseGroup.add(lowerDoor);
       tagPart(lowerDoor, "balcony", true);
 
-      // حزام حجري فاتح بين الطابقين وكورنيش علوي
       const midBelt = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.24, 0.22, totalD + 0.24), beltStoneMat);
       midBelt.position.set(0, midY + 0.11, 0);
       houseGroup.add(midBelt);
@@ -985,28 +918,35 @@
         0.92
       ));
 
+      // درج خارجي مائل للأمام بعيداً عن جدار البيت لعدم التقاطع مع الشبابيك
       const stairCount = 11;
       const stairRise = (railBaseY - 0.35) / stairCount;
-      const stairX = balconyW / 2 + 0.65;
-      const stairBottomZ = zFront + balconyD - 2.9;
-      const stairTopZ = zFront + balconyD - 0.35;
+      const stairX = balconyW / 2 + 0.55;
+      const stairStartZ = zFront + balconyD + 1.85;
+      const stairEndZ = zFront + balconyD - 0.35;
 
       for (let i = 0; i < stairCount; i++) {
         const frac = i / (stairCount - 1);
-        const step = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.12, 0.32), ironMat);
-        step.position.set(stairX, 0.35 + (i + 0.5) * stairRise, stairBottomZ + frac * (stairTopZ - stairBottomZ));
+        const step = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 0.32), ironMat);
+        step.position.set(
+          stairX,
+          0.35 + (i + 0.5) * stairRise,
+          stairStartZ + frac * (stairEndZ - stairStartZ)
+        );
         houseGroup.add(step);
         tagPart(step, "balcony");
       }
 
-      const outerStairRail = new THREE.Mesh(
-        new THREE.BoxGeometry(0.05, 0.05, Math.hypot(stairTopZ - stairBottomZ, railBaseY - 0.35)),
+      const stairSpanZ = stairStartZ - stairEndZ;
+      const stairHeightY = railBaseY - 0.35;
+      const stairRail = new THREE.Mesh(
+        new THREE.BoxGeometry(0.05, 0.05, Math.hypot(stairSpanZ, stairHeightY)),
         ironMat
       );
-      outerStairRail.position.set(stairX + 0.55, 0.35 + (railBaseY - 0.35) / 2 + 0.85, (stairBottomZ + stairTopZ) / 2);
-      outerStairRail.rotation.x = -Math.atan2(railBaseY - 0.35, stairTopZ - stairBottomZ);
-      houseGroup.add(outerStairRail);
-      tagPart(outerStairRail, "balcony");
+      stairRail.position.set(stairX + 0.52, 0.35 + stairHeightY / 2 + 0.85, (stairStartZ + stairEndZ) / 2);
+      stairRail.rotation.x = Math.atan2(stairHeightY, stairSpanZ);
+      houseGroup.add(stairRail);
+      tagPart(stairRail, "balcony");
 
       const upperDoorH = Math.min(2.3, floorH * 0.76);
       const upperDoor = new THREE.Mesh(new THREE.BoxGeometry(1.22, upperDoorH, 0.14), woodDoorMat);
@@ -1014,7 +954,7 @@
       houseGroup.add(upperDoor);
       tagPart(upperDoor, "balcony", true);
 
-      // شبابيك تحيط بالبيت من كل الجهات (3 يمين و3 يسار + أمامية + خلفية + سفلية)
+      // الشبابيك المحيطة بالبيت (3 يمين و3 يسار في الطابق العلوي + أمامية + خلفية + سفلية)
       const winH = Math.min(1.58, floorH * 0.52);
       const winY = upperBaseY + floorH * 0.52;
       const lowWinY = 0.35 + floorH * 0.48;
@@ -1032,11 +972,14 @@
         houseGroup.add(winL);
         tagPart(winL, "windows", true);
 
-        const lowR = createSurroundingWindow(0.72, winH * 0.72, false);
-        lowR.rotation.y = Math.PI / 2;
-        lowR.position.set(totalW / 2 + 0.02, lowWinY, zPos);
-        houseGroup.add(lowR);
-        tagPart(lowR, "windows", true);
+        // شبابيك سفلية جانبية موزعة بعيداً عن مسار الدرج الأمامي
+        if (zPos <= 0.2) {
+          const lowR = createSurroundingWindow(0.72, winH * 0.72, false);
+          lowR.rotation.y = Math.PI / 2;
+          lowR.position.set(totalW / 2 + 0.02, lowWinY, zPos - 0.6);
+          houseGroup.add(lowR);
+          tagPart(lowR, "windows", true);
+        }
 
         const lowL = createSurroundingWindow(0.72, winH * 0.72, true);
         lowL.rotation.y = -Math.PI / 2;
@@ -1140,19 +1083,19 @@
     const infoData = {
       site: {
         title: "البيئة والمصاطب والأشجار المحيطة",
-        body: "يستقر البيت على ساحة حجرية ومصطبة مدرّجة تحاكي طوبوغرافية رام الله، وتحيط به جدران حجرية منخفضة وعشب جاف وأشجار سرو وصنوبر بأحجام متنوعة."
+        body: "يستقر البيت على ساحة حجرية ومصطبة مدرّجة تحاكي طوبوغرافية رام الله، وتحيط به جدران حجرية منخفضة وعشب جاف وأشجار سرو وصنوبر."
       },
       facade: {
-        title: "الواجهة والحجر والمداميك",
-        body: "طابق سفلي بحجر خشن ومداميك بارزة يعلوه حزام حجري فاتح يفصله عن الطابق العثماني العلوي بحجره المشذّب وكورنيش علوي."
+        title: "حجر رام الله والمداميك",
+        body: "طابق سفلي بحجر خشن ومداميك بارزة يعلوه حزام حجري فاتح يفصله عن الطابق العثماني العلوي بحجره المنحوت وكورنيش علوي."
       },
       balcony: {
-        title: "البرندة والمدخلان والدرابزين",
-        body: "مدخل من الأسفل ومدخل علوي عبر البرندة بدرابزين حديدي على محيط البرندة والدرج الخارجي الصاعد إليها."
+        title: "البرندة والدرج والمدخلان",
+        body: "مدخل من الأسفل ومدخل علوي عبر البرندة بدرابزين حديدي ودرج خارجي صاعد بمسار حرّ بعيداً عن الشبابيك."
       },
       windows: {
         title: "الشبابيك المحيطة بالبيت",
-        body: "شبابيك مقوسة بإطارات حجرية وأباجورات تحيط بالبيت من الجوانب والأمام والخلف، مع 3 شبابيك على اليمين و3 على الشمال في الطابق العلوي."
+        body: "شبابيك مقوسة بإطارات حجرية وأباجورات تحيط بالبيت، مع 3 شبابيك على اليمين و3 على الشمال في الطابق العلوي."
       },
       interior: {
         title: "التقسيم الداخلي والباب الواحد",
