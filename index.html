@@ -1,54 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بيت خلف - رام الله | نموذج الليوان التفاعلي (3D)</title>
+  <title>بيت خلف - رام الله | نموذج الليوان المعماري المتكامل (3D)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { overflow: hidden; background: #1e2229; color: #f0f2f5; }
-    #canvas-container { width: 100vw; height: 100vh; display: block; }
+    #canvas-container { width: 100vw; height: 100vh; display: block; touch-action: none; }
 
     #ui-panel {
-      position: absolute; top: 15px; right: 15px; width: 295px;
-      max-height: calc(100vh - 30px); overflow-y: auto;
-      background: rgba(24, 28, 36, 0.92); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
-      padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); z-index: 10;
+      position: absolute; top: 12px; right: 12px; width: 305px;
+      max-height: calc(100vh - 24px); overflow-y: auto;
+      background: rgba(20, 24, 32, 0.93); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px;
+      padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 10;
     }
-    h1 { font-size: 16px; color: #f5c26b; margin-bottom: 4px; }
-    p.subtitle { font-size: 11.5px; color: #a0aab8; margin-bottom: 14px; line-height: 1.4; }
+    h1 { font-size: 15.5px; color: #f5c26b; margin-bottom: 4px; }
+    p.subtitle { font-size: 11px; color: #a0aab8; margin-bottom: 12px; line-height: 1.4; }
     .section-title {
-      font-size: 12px; font-weight: bold; color: #7cc4fa;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      padding-bottom: 4px; margin: 12px 0 8px;
+      font-size: 11.5px; font-weight: bold; color: #7cc4fa;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 4px; margin: 10px 0 8px;
     }
     .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     button {
       background: #2c3340; color: #fff; border: 1px solid rgba(255,255,255,0.15);
-      padding: 7px 8px; border-radius: 6px; cursor: pointer; font-size: 12px;
+      padding: 7px 8px; border-radius: 6px; cursor: pointer; font-size: 11.5px;
       transition: all 0.2s;
     }
     button:hover { background: #3b4454; }
     button.active { background: #d97706; border-color: #f59e0b; font-weight: bold; }
-    button.full-btn { width: 100%; margin-top: 4px; }
+    button.full-btn { width: 100%; margin-top: 5px; }
 
-    .control-group { margin-bottom: 10px; }
-    .control-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+    .control-group { margin-bottom: 9px; }
+    .control-label { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px; }
     .control-label span.val { color: #f5c26b; font-weight: bold; direction: ltr; }
     input[type="range"] { width: 100%; accent-color: #d97706; cursor: pointer; }
 
+    .summary-box {
+      background: rgba(255, 255, 255, 0.05); border-radius: 8px;
+      padding: 8px 10px; font-size: 11px; color: #cbd5e1; margin-top: 8px;
+      line-height: 1.65; border: 1px solid rgba(255,255,255,0.08);
+    }
+
     .annotation {
-      background: rgba(17, 24, 39, 0.88); color: #fff;
+      background: rgba(15, 23, 42, 0.9); color: #fff;
       border: 1px solid #f59e0b; border-radius: 6px;
-      padding: 5px 8px; font-size: 11px; pointer-events: none;
-      white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      padding: 4px 8px; font-size: 10.5px; pointer-events: none;
+      white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
       transform: translate(-50%, -100%);
     }
-    .annotation strong { color: #fcd34d; display: block; font-size: 11.5px; }
-    .annotation span { color: #d1d5db; font-size: 10px; }
+    .annotation strong { color: #fcd34d; display: block; font-size: 11px; }
+    .annotation span { color: #e2e8f0; font-size: 9.5px; }
+
+    .dim-label {
+      background: #0f172a; color: #38bdf8;
+      border: 1px solid #38bdf8; border-radius: 4px;
+      padding: 2px 6px; font-size: 10.5px; font-weight: bold;
+      direction: ltr; pointer-events: none; white-space: nowrap;
+      transform: translate(-50%, -50%);
+    }
   </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.160.0",
+        "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -56,18 +78,19 @@
 
 <div id="ui-panel">
   <h1>بيت خلف - رام الله (بيت الليوان)</h1>
-  <p class="subtitle">نموذج معماري تفاعلي مبني على مسقط الطابق الأول (Figure 9) والقناطر الثلاثية.</p>
+  <p class="subtitle">نموذج معماري تفاعلي متكامل (طابق أرضي مقوس + طابق أول ليوان + سقف قرميدي) مع أبعاد حية.</p>
 
   <div class="section-title">1. أوضاع العرض المعماري</div>
   <div class="btn-grid">
-    <button id="view-3d" class="active">منظور 3D</button>
-    <button id="view-plan">مسقط أفقي (Plan)</button>
-    <button id="view-front">الواجهة الرئيسية</button>
-    <button id="view-side">الواجهة الجانبية</button>
-    <button id="view-section" style="grid-column: span 2;">قطاع طولي حي (Section)</button>
+    <button id="view-3d" class="active" type="button">منظور 3D</button>
+    <button id="view-plan" type="button">مسقط أفقي (Plan)</button>
+    <button id="view-front" type="button">الواجهة الرئيسية</button>
+    <button id="view-side" type="button">الواجهة الجانبية</button>
+    <button id="view-section-long" type="button">قطاع طولي (Long)</button>
+    <button id="view-section-cross" type="button">قطاع عرضي (Cross)</button>
   </div>
 
-  <div class="section-title">2. النسب والأبعاد (Sliders)</div>
+  <div class="section-title">2. النسب والأبعاد المتغيرة (Sliders)</div>
   <div class="control-group">
     <div class="control-label"><span>عرض الليوان المركزي</span><span class="val" id="val-liwanW">3.6 m</span></div>
     <input type="range" id="liwanW" min="2.8" max="5.0" step="0.1" value="3.6">
@@ -81,7 +104,11 @@
     <input type="range" id="roomD" min="3.2" max="5.2" step="0.1" value="4.0">
   </div>
   <div class="control-group">
-    <div class="control-label"><span>ارتفاع الطابق</span><span class="val" id="val-floorH">4.0 m</span></div>
+    <div class="control-label"><span>ارتفاع الطابق الأرضي</span><span class="val" id="val-groundH">3.2 m</span></div>
+    <input type="range" id="groundH" min="2.6" max="4.0" step="0.1" value="3.2">
+  </div>
+  <div class="control-group">
+    <div class="control-label"><span>ارتفاع طابق الليوان</span><span class="val" id="val-floorH">4.0 m</span></div>
     <input type="range" id="floorH" min="3.2" max="5.0" step="0.1" value="4.0">
   </div>
   <div class="control-group">
@@ -90,29 +117,32 @@
   </div>
   <div class="control-group" id="section-slider-box" style="display:none;">
     <div class="control-label"><span>موضع خط القطع (Section)</span><span class="val" id="val-secPos">0.0 m</span></div>
-    <input type="range" id="secPos" min="-7" max="7" step="0.2" value="0">
+    <input type="range" id="secPos" min="-8" max="8" step="0.2" value="0">
   </div>
 
-  <div class="section-title">3. الإظهار والشروحات</div>
-  <button id="toggle-render" class="full-btn active">وضع الريندر الواقعي: مفعّل</button>
-  <button id="toggle-annotations" class="full-btn active">الشروحات والمواد (Annotations): مفعّل</button>
+  <div class="section-title">3. الإظهار والأبعاد والشروحات</div>
+  <button id="toggle-dims" class="full-btn active" type="button">خطوط الأبعاد (Dimensions): مفعّل</button>
+  <button id="toggle-annotations" class="full-btn active" type="button">الشروحات والمواد (Annotations): مفعّل</button>
+  <button id="toggle-render" class="full-btn active" type="button">وضع الريندر الواقعي: مفعّل</button>
+
+  <div class="summary-box" id="dims-summary"></div>
 </div>
 
 <script type="module">
-  import * as THREE from 'https://esm.sh';
-  import { OrbitControls } from 'https://esm.sh';
-  import { CSS2DRenderer, CSS2DObject } from 'https://esm.sh';
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
   const container = document.getElementById('canvas-container');
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xdce6f2);
 
-  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
-  camera.position.set(-22, 16, 20);
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 250);
+  camera.position.set(-25, 19, 24);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.localClippingEnabled = true;
@@ -127,57 +157,74 @@
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  controls.target.set(0, 3, 0);
+  controls.target.set(0, 4, 0);
 
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
   scene.add(ambientLight);
 
-  const sunLight = new THREE.DirectionalLight(0xfff5e4, 1.3);
-  sunLight.position.set(-18, 28, 16);
+  const sunLight = new THREE.DirectionalLight(0xfff6e5, 1.35);
+  sunLight.position.set(-22, 34, 20);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
-  const d = 22;
+  const d = 28;
   sunLight.shadow.camera.left = -d;
   sunLight.shadow.camera.right = d;
   sunLight.shadow.camera.top = d;
   sunLight.shadow.camera.bottom = -d;
   scene.add(sunLight);
 
-  const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
-  let sectionActive = false;
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(120, 120),
+    new THREE.MeshStandardMaterial({ color: 0x9e927c, roughness: 0.95 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  const clipPlaneLong = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+  const clipPlaneCross = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+  let sectionMode = 'none';
   let isPlanView = false;
 
-  function createStoneTexture() {
+  function createStoneTexture(baseHex = '#e6decb', mortarHex = '#b5aa94', rows = 8) {
     const c = document.createElement('canvas');
-    c.width = 256; c.height = 256;
+    c.width = 256;
+    c.height = 256;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#e5dccb';
+    ctx.fillStyle = baseHex;
     ctx.fillRect(0, 0, 256, 256);
-    ctx.strokeStyle = '#b8ad98';
+    ctx.strokeStyle = mortarHex;
     ctx.lineWidth = 3;
-    const rows = 8;
     const h = 256 / rows;
     for (let r = 0; r < rows; r++) {
       const y = r * h;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(256, y);
+      ctx.stroke();
       const offset = (r % 2) * 32;
       for (let x = offset; x < 256; x += 64) {
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + h); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x, y + h);
+        ctx.stroke();
       }
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(4, 2);
+    tex.colorSpace = THREE.SRGBColorSpace;
     return tex;
   }
 
   function createTileTexture() {
     const c = document.createElement('canvas');
-    c.width = 256; c.height = 256;
+    c.width = 256;
+    c.height = 256;
     const ctx = c.getContext('2d');
     ctx.fillStyle = '#b8432e';
     ctx.fillRect(0, 0, 256, 256);
-    ctx.fillStyle = '#963120';
+    ctx.fillStyle = '#922e1d';
     for (let y = 0; y < 256; y += 16) {
       ctx.fillRect(0, y, 256, 4);
       for (let x = (y % 32 === 0 ? 0 : 12); x < 256; x += 24) {
@@ -187,61 +234,351 @@
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
     tex.repeat.set(6, 6);
+    tex.colorSpace = THREE.SRGBColorSpace;
     return tex;
   }
 
-  const stoneTex = createStoneTexture();
+  const stoneTex = createStoneTexture('#dfd4be', '#a69880', 8);
   const tileTex = createTileTexture();
 
   let isRendered = true;
   let showAnnotations = true;
+  let showDimensions = true;
+
+  function getActivePlanes() {
+    if (sectionMode === 'long') return [clipPlaneLong];
+    if (sectionMode === 'cross') return [clipPlaneCross];
+    return [];
+  }
 
   function getMaterials() {
-    const planes = sectionActive ? [clipPlane] : [];
+    const planes = getActivePlanes();
     if (isRendered) {
       return {
-        stone: new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.85, clippingPlanes: planes, clipShadows: true, side: THREE.DoubleSide }),
-        interior: new THREE.MeshStandardMaterial({ color: 0xf7f3eb, roughness: 0.9, clippingPlanes: planes, side: THREE.DoubleSide }),
-        roof: new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.7, clippingPlanes: planes, side: THREE.DoubleSide }),
-        wood: new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.6, clippingPlanes: planes })
+        stone: new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.85, clippingPlanes: planes }),
+        belt: new THREE.MeshStandardMaterial({ color: 0xf1ece1, roughness: 0.65, clippingPlanes: planes }),
+        tile: new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.72, clippingPlanes: planes }),
+        wood: new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.75, clippingPlanes: planes }),
+        shutter: new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55, clippingPlanes: planes }),
+        iron: new THREE.MeshStandardMaterial({ color: 0x1e2024, metalness: 0.7, roughness: 0.4, clippingPlanes: planes }),
+        floor: new THREE.MeshStandardMaterial({ color: 0xc8b496, roughness: 0.7, clippingPlanes: planes })
       };
-    } else {
-      const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, clippingPlanes: planes, side: THREE.DoubleSide });
-      const roofMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.5, clippingPlanes: planes, side: THREE.DoubleSide });
-      return { stone: mat, interior: mat, roof: roofMat, wood: mat };
     }
+    return {
+      stone: new THREE.MeshBasicMaterial({ color: 0xe5dec9, wireframe: false, clippingPlanes: planes }),
+      belt: new THREE.MeshBasicMaterial({ color: 0xffffff, clippingPlanes: planes }),
+      tile: new THREE.MeshBasicMaterial({ color: 0xc24932, clippingPlanes: planes }),
+      wood: new THREE.MeshBasicMaterial({ color: 0x7c4d2b, clippingPlanes: planes }),
+      shutter: new THREE.MeshBasicMaterial({ color: 0xe2e8f0, clippingPlanes: planes }),
+      iron: new THREE.MeshBasicMaterial({ color: 0x334155, clippingPlanes: planes }),
+      floor: new THREE.MeshBasicMaterial({ color: 0xcbd5e1, clippingPlanes: planes })
+    };
   }
 
   const houseGroup = new THREE.Group();
-  scene.add(houseGroup);
+  const dimsGroup = new THREE.Group();
+  const annotationsGroup = new THREE.Group();
+  scene.add(houseGroup, dimsGroup, annotationsGroup);
 
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(80, 80),
-    new THREE.MeshStandardMaterial({ color: 0xcbd5c0, roughness: 1 })
-  );
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
-
-  function addBox(parent, w, h, d, x, y, z, mat) {
-    const geo = new THREE.BoxGeometry(w, h, d);
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(x, y, z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    if (!isRendered) {
-      const edges = new THREE.EdgesGeometry(geo);
-      mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x333333 })));
-
-    rebuildHouse();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-      labelRenderer.render(scene, camera);
+  function clearGroup(g) {
+    while (g.children.length > 0) {
+      const child = g.children[0];
+      if (child.element && child.element.parentNode) {
+        child.element.parentNode.removeChild(child.element);
+      }
+      child.traverse((m) => {
+        if (m.isMesh && m.geometry) m.geometry.dispose();
+      });
+      g.remove(child);
     }
-    animate();
-  </script>
+  }
+
+  function makeTag(htmlContent, pos, cls = 'annotation') {
+    const div = document.createElement('div');
+    div.className = cls;
+    div.innerHTML = htmlContent;
+    const obj = new CSS2DObject(div);
+    obj.position.copy(pos);
+    return obj;
+  }
+
+  function buildHouse() {
+    clearGroup(houseGroup);
+    clearGroup(dimsGroup);
+    clearGroup(annotationsGroup);
+
+    const liwanW = Number(document.getElementById('liwanW').value);
+    const houseL = Number(document.getElementById('houseL').value);
+    const roomD = Number(document.getElementById('roomD').value);
+    const groundH = Number(document.getElementById('groundH').value);
+    const floorH = Number(document.getElementById('floorH').value);
+    const roofH = Number(document.getElementById('roofH').value);
+
+    const totalD = roomD * 2 + liwanW;
+    const mats = getMaterials();
+
+    // أرضية وقبو / طابق أرضي
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(houseL + 0.6, 0.3, totalD + 0.6), mats.belt);
+    plinth.position.set(0, 0.15, 0);
+    houseGroup.add(plinth);
+
+    const groundBody = new THREE.Mesh(new THREE.BoxGeometry(houseL, groundH, totalD), mats.stone);
+    groundBody.position.set(0, 0.3 + groundH / 2, 0);
+    houseGroup.add(groundBody);
+
+    // حزام حجري فاصل
+    const midY = 0.3 + groundH;
+    const midBelt = new THREE.Mesh(new THREE.BoxGeometry(houseL + 0.3, 0.22, totalD + 0.3), mats.belt);
+    midBelt.position.set(0, midY + 0.11, 0);
+    houseGroup.add(midBelt);
+
+    // الطابق الأول (الليوان والغرف الجانبية)
+    const upperBaseY = midY + 0.22;
+    const sideDepth = (totalD - liwanW) / 2;
+
+    const liwanFloor = new THREE.Mesh(new THREE.BoxGeometry(houseL - 0.3, 0.12, liwanW), mats.floor);
+    liwanFloor.position.set(0, upperBaseY + 0.06, 0);
+    houseGroup.add(liwanFloor);
+
+    [-1, 1].forEach((dir) => {
+      const zSide = dir * (liwanW / 2 + sideDepth / 2);
+      const sideRoom = new THREE.Mesh(new THREE.BoxGeometry(houseL, floorH, sideDepth), mats.stone);
+      sideRoom.position.set(0, upperBaseY + floorH / 2, zSide);
+      houseGroup.add(sideRoom);
+    });
+
+    // جدران نهاية الليوان وباب داخلي واحد
+    [-1, 1].forEach((endDir) => {
+      const xWall = endDir * (houseL / 2 - 0.15);
+      const wPart = new THREE.Mesh(new THREE.BoxGeometry(0.3, floorH, liwanW), mats.stone);
+      wPart.position.set(xWall, upperBaseY + floorH / 2, 0);
+      houseGroup.add(wPart);
+    });
+
+    // باب داخلي واحد على محور الليوان
+    const innerDoor = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.1, 1.05), mats.wood);
+    innerDoor.position.set(houseL / 2 - 0.12, upperBaseY + 1.05, 0);
+    houseGroup.add(innerDoor);
+
+    // البرندة والدرج الخارجي على الواجهة الأمامية (+X)
+    const balconyW = 2.4;
+    const balconyL = Math.min(5.2, liwanW + 1.6);
+    const balX = houseL / 2 + balconyW / 2;
+    const balSlab = new THREE.Mesh(new THREE.BoxGeometry(balconyW, 0.2, balconyL), mats.belt);
+    balSlab.position.set(balX, upperBaseY + 0.1, 0);
+    houseGroup.add(balSlab);
+
+    [-balconyL / 2 + 0.3, balconyL / 2 - 0.3].forEach((zCol) => {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.42, groundH + 0.2, 0.42), mats.stone);
+      col.position.set(houseL / 2 + balconyW - 0.3, 0.3 + (groundH + 0.2) / 2, zCol);
+      houseGroup.add(col);
+    });
+
+    // درابزين البرندة
+    const railTop = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, balconyL), mats.iron);
+    railTop.position.set(houseL / 2 + balconyW - 0.08, upperBaseY + 1.12, 0);
+    houseGroup.add(railTop);
+
+    for (let z = -balconyL / 2 + 0.2; z <= balconyL / 2 - 0.2; z += 0.35) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.92, 0.04), mats.iron);
+      post.position.set(houseL / 2 + balconyW - 0.08, upperBaseY + 0.66, z);
+      houseGroup.add(post);
+    }
+
+    // درج خارجي حر بجانب البرندة
+    const stepsCount = 12;
+    const rise = (upperBaseY - 0.3) / stepsCount;
+    for (let i = 0; i < stepsCount; i++) {
+      const st = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.12, 1.05), mats.stone);
+      st.position.set(houseL / 2 + balconyW + 0.35 + i * 0.3, 0.3 + (i + 0.5) * rise, balconyL / 2 + 0.55);
+      houseGroup.add(st);
+    }
+
+    // الشبابيك (3 على اليمين و3 على اليسار في الطابق العلوي + شبابيك الواجهة)
+    const winGeo = new THREE.BoxGeometry(0.14, 1.45, 0.82);
+    [-houseL * 0.28, 0, houseL * 0.28].forEach((xWin) => {
+      [-1, 1].forEach((sideZ) => {
+        const wMesh = new THREE.Mesh(winGeo, mats.shutter);
+        wMesh.position.set(xWin, upperBaseY + floorH * 0.52, sideZ * (totalD / 2 + 0.02));
+        houseGroup.add(wMesh);
+      });
+    });
+
+    // سقف قرميدي مائل
+    const roofBaseY = upperBaseY + floorH + 0.18;
+    const roofMesh = new THREE.Mesh(
+      new THREE.ConeGeometry(Math.max(houseL, totalD) * 0.72, roofH, 4),
+      mats.tile
+    );
+    roofMesh.rotation.y = Math.PI / 4;
+    roofMesh.scale.set(houseL / Math.max(houseL, totalD), 1, totalD / Math.max(houseL, totalD));
+    roofMesh.position.set(0, roofBaseY + roofH / 2, 0);
+    houseGroup.add(roofMesh);
+
+    houseGroup.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+
+    // شروحات معمارية
+    if (showAnnotations) {
+      annotationsGroup.add(
+        makeTag(`<strong>فضاء الليوان</strong><span>عرض ${liwanW.toFixed(1)} م</span>`, new THREE.Vector3(0, upperBaseY + 1.5, 0)),
+        makeTag(`<strong>سقف قرميدي</strong><span>ارتفاع ${roofH.toFixed(1)} م</span>`, new THREE.Vector3(0, roofBaseY + roofH + 0.3, 0)),
+        makeTag(`<strong>البرندة والدرج</strong><span>مدخل علوي</span>`, new THREE.Vector3(balX + 0.8, upperBaseY + 1.3, balconyL / 2))
+      );
+    }
+
+    // خطوط الأبعاد الحية
+    if (showDimensions) {
+      dimsGroup.add(
+        makeTag(`L: ${houseL.toFixed(1)} m`, new THREE.Vector3(0, 0.4, totalD / 2 + 1.5), 'dim-label'),
+        makeTag(`D: ${totalD.toFixed(1)} m`, new THREE.Vector3(-houseL / 2 - 1.5, 0.4, 0), 'dim-label'),
+        makeTag(`H: ${(groundH + floorH + roofH).toFixed(1)} m`, new THREE.Vector3(-houseL / 2 - 1.5, (groundH + floorH + roofH) / 2, -totalD / 2), 'dim-label')
+      );
+    }
+
+    // تحديث النصوص والقيم في اللوحة
+    document.getElementById('val-liwanW').textContent = `${liwanW.toFixed(1)} m`;
+    document.getElementById('val-houseL').textContent = `${houseL.toFixed(1)} m`;
+    document.getElementById('val-roomD').textContent = `${roomD.toFixed(1)} m`;
+    document.getElementById('val-groundH').textContent = `${groundH.toFixed(1)} m`;
+    document.getElementById('val-floorH').textContent = `${floorH.toFixed(1)} m`;
+    document.getElementById('val-roofH').textContent = `${roofH.toFixed(1)} m`;
+
+    document.getElementById('dims-summary').innerHTML = `
+      <strong>ملخص الأبعاد الحالية:</strong><br>
+      • الطول × العرض الإجمالي: ${houseL.toFixed(1)} م × ${totalD.toFixed(1)} م<br>
+      • عرض الليوان المركزي: ${liwanW.toFixed(1)} م<br>
+      • ارتفاع الأرضي / الليوان / القرميد: ${groundH.toFixed(1)} / ${floorH.toFixed(1)} / ${roofH.toFixed(1)} م
+    `;
+  }
+
+  function updateSectionPlane() {
+    const pos = Number(document.getElementById('secPos').value);
+    document.getElementById('val-secPos').textContent = `${pos.toFixed(1)} m`;
+    clipPlaneLong.constant = pos;
+    clipPlaneCross.constant = pos;
+  }
+
+  const viewButtons = document.querySelectorAll('.btn-grid button');
+  const secSliderBox = document.getElementById('section-slider-box');
+
+  function setActiveViewBtn(id) {
+    viewButtons.forEach((b) => b.classList.toggle('active', b.id === id));
+  }
+
+  document.getElementById('view-3d').addEventListener('click', () => {
+    setActiveViewBtn('view-3d');
+    sectionMode = 'none';
+    isPlanView = false;
+    secSliderBox.style.display = 'none';
+    camera.position.set(-25, 19, 24);
+    controls.target.set(0, 4, 0);
+    buildHouse();
+  });
+
+  document.getElementById('view-plan').addEventListener('click', () => {
+    setActiveViewBtn('view-plan');
+    sectionMode = 'none';
+    isPlanView = true;
+    secSliderBox.style.display = 'none';
+    camera.position.set(0, 32, 0.01);
+    controls.target.set(0, 2, 0);
+    buildHouse();
+  });
+
+  document.getElementById('view-front').addEventListener('click', () => {
+    setActiveViewBtn('view-front');
+    sectionMode = 'none';
+    isPlanView = false;
+    secSliderBox.style.display = 'none';
+    camera.position.set(26, 6.5, 0);
+    controls.target.set(0, 4.5, 0);
+    buildHouse();
+  });
+
+  document.getElementById('view-side').addEventListener('click', () => {
+    setActiveViewBtn('view-side');
+    sectionMode = 'none';
+    isPlanView = false;
+    secSliderBox.style.display = 'none';
+    camera.position.set(0, 6.5, 26);
+    controls.target.set(0, 4.5, 0);
+    buildHouse();
+  });
+
+  document.getElementById('view-section-long').addEventListener('click', () => {
+    setActiveViewBtn('view-section-long');
+    sectionMode = 'long';
+    isPlanView = false;
+    secSliderBox.style.display = 'block';
+    updateSectionPlane();
+    camera.position.set(0, 8, 22);
+    controls.target.set(0, 4, 0);
+    buildHouse();
+  });
+
+  document.getElementById('view-section-cross').addEventListener('click', () => {
+    setActiveViewBtn('view-section-cross');
+    sectionMode = 'cross';
+    isPlanView = false;
+    secSliderBox.style.display = 'block';
+    updateSectionPlane();
+    camera.position.set(22, 8, 0);
+    controls.target.set(0, 4, 0);
+    buildHouse();
+  });
+
+  ['liwanW', 'houseL', 'roomD', 'groundH', 'floorH', 'roofH'].forEach((id) => {
+    document.getElementById(id).addEventListener('input', buildHouse);
+  });
+
+  document.getElementById('secPos').addEventListener('input', updateSectionPlane);
+
+  const dimsBtn = document.getElementById('toggle-dims');
+  dimsBtn.addEventListener('click', () => {
+    showDimensions = !showDimensions;
+    dimsBtn.classList.toggle('active', showDimensions);
+    dimsBtn.textContent = `خطوط الأبعاد (Dimensions): ${showDimensions ? 'مفعّل' : 'متوقف'}`;
+    buildHouse();
+  });
+
+  const annBtn = document.getElementById('toggle-annotations');
+  annBtn.addEventListener('click', () => {
+    showAnnotations = !showAnnotations;
+    annBtn.classList.toggle('active', showAnnotations);
+    annBtn.textContent = `الشروحات والمواد (Annotations): ${showAnnotations ? 'مفعّل' : 'متوقف'}`;
+    buildHouse();
+  });
+
+  const renderBtn = document.getElementById('toggle-render');
+  renderBtn.addEventListener('click', () => {
+    isRendered = !isRendered;
+    renderBtn.classList.toggle('active', isRendered);
+    renderBtn.textContent = `وضع الريندر الواقعي: ${isRendered ? 'مفعّل' : 'متوقف'}`;
+    buildHouse();
+  });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    labelRenderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  buildHouse();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
+  }
+
+  animate();
+</script>
 </body>
 </html>
