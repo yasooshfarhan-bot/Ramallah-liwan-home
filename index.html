@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -10,7 +11,7 @@
     #canvas-container { width: 100vw; height: 100vh; display: block; }
 
     #ui-panel {
-      position: absolute; top: 15px; right: 15px; width: 300px;
+      position: absolute; top: 15px; right: 15px; width: 295px;
       max-height: calc(100vh - 30px); overflow-y: auto;
       background: rgba(24, 28, 36, 0.92); backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
@@ -48,15 +49,6 @@
     .annotation strong { color: #fcd34d; display: block; font-size: 11.5px; }
     .annotation span { color: #d1d5db; font-size: 10px; }
   </style>
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://jsdelivr.net",
-        "three/addons/": "https://jsdelivr.net"
-      }
-    }
-  </script>
 </head>
 <body>
 
@@ -107,9 +99,9 @@
 </div>
 
 <script type="module">
-  import * as THREE from 'three';
-  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-  import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+  import * as THREE from 'https://esm.sh';
+  import { OrbitControls } from 'https://esm.sh';
+  import { CSS2DRenderer, CSS2DObject } from 'https://esm.sh';
 
   const container = document.getElementById('canvas-container');
   const scene = new THREE.Scene();
@@ -153,6 +145,7 @@
 
   const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
   let sectionActive = false;
+  let isPlanView = false;
 
   function createStoneTexture() {
     const c = document.createElement('canvas');
@@ -210,13 +203,12 @@
         stone: new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.85, clippingPlanes: planes, clipShadows: true, side: THREE.DoubleSide }),
         interior: new THREE.MeshStandardMaterial({ color: 0xf7f3eb, roughness: 0.9, clippingPlanes: planes, side: THREE.DoubleSide }),
         roof: new THREE.MeshStandardMaterial({ map: tileTex, roughness: 0.7, clippingPlanes: planes, side: THREE.DoubleSide }),
-        wood: new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.6, clippingPlanes: planes }),
-        floor: new THREE.MeshStandardMaterial({ color: 0xd8cfc0, roughness: 0.8, clippingPlanes: planes })
+        wood: new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.6, clippingPlanes: planes })
       };
     } else {
       const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, clippingPlanes: planes, side: THREE.DoubleSide });
       const roofMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.5, clippingPlanes: planes, side: THREE.DoubleSide });
-      return { stone: mat, interior: mat, roof: roofMat, wood: mat, floor: mat };
+      return { stone: mat, interior: mat, roof: roofMat, wood: mat };
     }
   }
 
@@ -234,4 +226,22 @@
   function addBox(parent, w, h, d, x, y, z, mat) {
     const geo = new THREE.BoxGeometry(w, h, d);
     const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    if (!isRendered) {
+      const edges = new THREE.EdgesGeometry(geo);
+      mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x333333 })));
 
+    rebuildHouse();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+      labelRenderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
