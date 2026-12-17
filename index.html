@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -10,9 +9,8 @@
     body { overflow: hidden; background: #1e2229; color: #f0f2f5; }
     #canvas-container { width: 100vw; height: 100vh; display: block; }
 
-    /* لوحة التحكم الجانبية */
     #ui-panel {
-      position: absolute; top: 15px; right: 15px; width: 310px;
+      position: absolute; top: 15px; right: 15px; width: 300px;
       max-height: calc(100vh - 30px); overflow-y: auto;
       background: rgba(24, 28, 36, 0.92); backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
@@ -25,8 +23,6 @@
       border-bottom: 1px solid rgba(255,255,255,0.1);
       padding-bottom: 4px; margin: 12px 0 8px;
     }
-
-    /* أزرار العرض */
     .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     button {
       background: #2c3340; color: #fff; border: 1px solid rgba(255,255,255,0.15);
@@ -37,13 +33,11 @@
     button.active { background: #d97706; border-color: #f59e0b; font-weight: bold; }
     button.full-btn { width: 100%; margin-top: 4px; }
 
-    /* أشرطة التمرير */
     .control-group { margin-bottom: 10px; }
     .control-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
     .control-label span.val { color: #f5c26b; font-weight: bold; direction: ltr; }
     input[type="range"] { width: 100%; accent-color: #d97706; cursor: pointer; }
 
-    /* الشروحات التوضيحية على المجسم */
     .annotation {
       background: rgba(17, 24, 39, 0.88); color: #fff;
       border: 1px solid #f59e0b; border-radius: 6px;
@@ -55,7 +49,6 @@
     .annotation span { color: #d1d5db; font-size: 10px; }
   </style>
 
-  <!-- استيراد مكتبة Three.js -->
   <script type="importmap">
     {
       "imports": {
@@ -118,7 +111,6 @@
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
-  // --- إعداد المشهد والكاميرا ---
   const container = document.getElementById('canvas-container');
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xdce6f2);
@@ -128,6 +120,7 @@
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.localClippingEnabled = true;
@@ -144,28 +137,23 @@
   controls.enableDamping = true;
   controls.target.set(0, 3, 0);
 
-  // --- الإضاءة ---
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
   scene.add(ambientLight);
 
   const sunLight = new THREE.DirectionalLight(0xfff5e4, 1.3);
   sunLight.position.set(-18, 28, 16);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
-  sunLight.shadow.camera.near = 5;
-  sunLight.shadow.camera.far = 70;
-  const d = 20;
+  const d = 22;
   sunLight.shadow.camera.left = -d;
   sunLight.shadow.camera.right = d;
   sunLight.shadow.camera.top = d;
   sunLight.shadow.camera.bottom = -d;
   scene.add(sunLight);
 
-  // --- مستوى القطع الحي (Section Plane) ---
   const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
   let sectionActive = false;
 
-  // --- توليد خامات الحجر والقرميد برمجياً ---
   function createStoneTexture() {
     const c = document.createElement('canvas');
     c.width = 256; c.height = 256;
@@ -232,9 +220,18 @@
     }
   }
 
-  // --- مجموعة المبنى الأساسية ---
   const houseGroup = new THREE.Group();
   scene.add(houseGroup);
 
-  // الأرضية المحيطة
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(80, 80),
+    new THREE.MeshStandardMaterial({ color: 0xcbd5c0, roughness: 1 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  function addBox(parent, w, h, d, x, y, z, mat) {
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const mesh = new THREE.Mesh(geo, mat);
 
