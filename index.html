@@ -1,152 +1,608 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مشهد ثلاثي الأبعاد تفاعلي</title>
+  <title>نموذج ثلاثي الأبعاد — بيت الليوان (عائلة خلف، رام الله)</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
-      color: #f8fafc;
+      background: #1c1917;
+      color: #f5f5f4;
       overflow: hidden;
       height: 100vh;
       width: 100vw;
+      user-select: none;
+      -webkit-user-select: none;
     }
-
-    #canvas-container {
+    #canvas-wrap {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
     }
 
-    .hud {
+    /* الشريط العلوي */
+    .topbar {
       position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 10;
-      background: rgba(15, 23, 42, 0.72);
+      top: 14px;
+      right: 14px;
+      left: 14px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .title-box {
+      background: rgba(28, 25, 23, 0.84);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
-      padding: 14px 16px;
-      width: min(300px, calc(100vw - 32px));
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      padding: 10px 14px;
+      pointer-events: auto;
     }
-
-    .hud h1 {
-      font-size: 1rem;
+    .title-box h1 {
+      font-size: 15px;
       font-weight: 700;
-      margin-bottom: 4px;
+      color: #fde68a;
+    }
+    .title-box p {
+      font-size: 12px;
+      color: #d6d3d1;
+      margin-top: 2px;
     }
 
-    .hud p {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      line-height: 1.5;
-      margin-bottom: 12px;
+    /* لوحة التحكم والسلايدرات */
+    .controls-panel {
+      background: rgba(28, 25, 23, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+      width: 285px;
+      pointer-events: auto;
     }
-
-    .control {
+    .control-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
+      align-items: center;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      color: #e7e5e4;
     }
-
-    .control:last-child {
-      margin-bottom: 0;
+    .control-row strong {
+      color: #fcd34d;
+      font-variant-numeric: tabular-nums;
     }
-
     input[type="range"] {
-      width: 130px;
-      accent-color: #38bdf8;
-      cursor: pointer;
-    }
-
-    input[type="color"] {
-      border: none;
-      background: transparent;
-      width: 34px;
-      height: 26px;
-      cursor: pointer;
-    }
-
-    button {
       width: 100%;
-      margin-top: 6px;
-      padding: 8px 12px;
-      border: none;
-      border-radius: 8px;
-      background: #0284c7;
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 600;
+      accent-color: #d97706;
       cursor: pointer;
-      transition: background 0.2s ease;
+      margin-bottom: 10px;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    button {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fafaf9;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    button:hover {
+      background: rgba(217, 119, 6, 0.28);
+      border-color: #f59e0b;
+    }
+    button.active {
+      background: #b45309;
+      border-color: #fbbf24;
+      font-weight: 600;
     }
 
-    button:hover {
-      background: #0369a1;
+    /* أزرار بطاقات المعلومات المعمارية */
+    .cards-bar {
+      position: fixed;
+      bottom: 14px;
+      right: 14px;
+      left: 14px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .chip-btn {
+      background: rgba(28, 25, 23, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      color: #f5f5f4;
+    }
+    .chip-btn.active {
+      background: #b45309;
+      border-color: #fcd34d;
+    }
+
+    /* بطاقة المعلومات المفتوحة */
+    .info-card {
+      display: none;
+      background: rgba(28, 25, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      max-width: 520px;
+      pointer-events: auto;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .info-card.open { display: block; }
+    .info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .info-header h2 {
+      font-size: 15px;
+      color: #fcd34d;
+    }
+    .close-btn {
+      padding: 3px 9px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .info-card p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #e7e5e4;
+    }
+
+    .hint-msg {
+      position: fixed;
+      left: 16px;
+      bottom: 84px;
+      z-index: 15;
+      background: rgba(28, 25, 23, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      color: #d6d3d1;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <div id="canvas-container"></div>
+  <div id="canvas-wrap"></div>
 
-  <div class="hud">
-    <h1>نموذج ثلاثي الأبعاد</h1>
-    <p>اسحبي للتدوير، وحرّكي العجلة للتكبير أو التصغير.</p>
-
-    <div class="control">
-      <label for="speedRange">سرعة الدوران</label>
-      <input id="speedRange" type="range" min="0" max="3" step="0.1" value="1" />
+  <div class="topbar">
+    <div class="title-box">
+      <h1>بيت الليوان — دراسة حالة: بيت عائلة خلف (رام الله)</h1>
+      <p>نموذج بارامتري تفاعلي • عدّلي ارتفاع الطوابق وعرض الليوان وافتحي السقف</p>
     </div>
 
-    <div class="control">
-      <label for="colorPicker">لون المجسم</label>
-      <input id="colorPicker" type="color" value="#38bdf8" />
+    <div class="controls-panel">
+      <div class="control-row">
+        <span>رفع / فتح السقف العلوي</span>
+        <strong id="roofVal">0%</strong>
+      </div>
+      <input id="roofSlider" type="range" min="0" max="100" value="0" />
+
+      <div class="control-row">
+        <span>ارتفاع الطابق</span>
+        <strong id="heightVal">3.1 م</strong>
+      </div>
+      <input id="heightSlider" type="range" min="2.6" max="4.5" step="0.1" value="3.1" />
+
+      <div class="control-row">
+        <span>عرض الليوان المركزي</span>
+        <strong id="liwanWidthVal">3.6 م</strong>
+      </div>
+      <input id="liwanWidthSlider" type="range" min="2.6" max="5.6" step="0.1" value="3.6" />
+
+      <div class="btn-row">
+        <button id="toggleRotBtn" type="button">تشغيل الدوران</button>
+        <button id="resetCamBtn" type="button">إعادة المنظور</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hint-msg">اسحبي للتدوير • قرّبي/بعّدي للتكبير • اضغطي بطاقة أو عنصراً</div>
+
+  <div class="cards-bar">
+    <div id="infoCard" class="info-card">
+      <div class="info-header">
+        <h2 id="cardTitle">العنصر المعماري</h2>
+        <button id="closeCardBtn" class="close-btn" type="button">إغلاق</button>
+      </div>
+      <p id="cardBody"></p>
     </div>
 
-    <button id="resetBtn" type="button">إعادة ضبط المنظور</button>
+    <div class="chips-row">
+      <button class="chip-btn" data-part="liwan" type="button">فضاء الليوان المركزي</button>
+      <button class="chip-btn" data-part="facade" type="button">الواجهة الحجرية والأقواس</button>
+      <button class="chip-btn" data-part="stairs" type="button">الدرج الداخلي/الجانبي</button>
+      <button class="chip-btn" data-part="floors" type="button">الطابقان والغرف الجانبية</button>
+      <button class="chip-btn" data-part="roof" type="button">السقف والتهوية</button>
+    </div>
   </div>
 
   <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
       }
     }
   </script>
 
   <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-    const container = document.getElementById('canvas-container');
-
-    // إعداد المشهد والكاميرا
+    const container = document.getElementById("canvas-wrap");
     const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#231f1c");
+    scene.fog = new THREE.FogExp2("#231f1c", 0.018);
 
     const camera = new THREE.PerspectiveCamera(
       45,
       window.innerWidth / window.innerHeight,
       0.1,
-      100
+      120
     );
-    camera.position.set(0, 1.8, 5.2);
+    const defaultCamPos = new THREE.Vector3(14, 10.5, 15.5);
+    camera.position.copy(defaultCamPos);
 
-    // إعداد المُصيِّر (Renderer)
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
-  
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 2.8, 0);
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.minDistance = 6;
+    controls.maxDistance = 38;
+
+    // الإضاءة
+    const hemiLight = new THREE.HemisphereLight("#fffbeb", "#44403c", 1.15);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight("#fef3c7", 1.6);
+    dirLight.position.set(12, 18, 10);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(1024, 1024);
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 45;
+    const d = 14;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    scene.add(dirLight);
+
+    // الأرضية
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(60, 60),
+      new THREE.MeshStandardMaterial({ color: "#3b332c", roughness: 0.95 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const grid = new THREE.GridHelper(24, 24, "#78716c", "#44403c");
+    grid.position.y = 0.01;
+    scene.add(grid);
+
+    // الخامات
+    const stoneMat = new THREE.MeshStandardMaterial({ color: "#d6c3a5", roughness: 0.85 });
+    const warmStoneMat = new THREE.MeshStandardMaterial({ color: "#c7b08e", roughness: 0.82 });
+    const liwanFloorMat = new THREE.MeshStandardMaterial({ color: "#b89f7d", roughness: 0.65 });
+    const slabMat = new THREE.MeshStandardMaterial({ color: "#a89274", roughness: 0.88 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: "#6b4423", roughness: 0.75 });
+    const roofCapMat = new THREE.MeshStandardMaterial({ color: "#9a6b43", roughness: 0.8 });
+
+    const houseGroup = new THREE.Group();
+    scene.add(houseGroup);
+
+    let interactiveMeshes = [];
+    let roofGroup = null;
+    let targetRoofOffset = 0;
+
+    function tagPart(obj, partKey) {
+      obj.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          child.userData.part = partKey;
+          interactiveMeshes.push(child);
+        }
+      });
+    }
+
+    // بناء البيت حسب القيم البارامترية الحالية
+    const totalW = 11.2;
+    const totalD = 8.4;
+    const liwanD = 5.4;
+
+    function buildHouse(floorH, liwanW) {
+      while (houseGroup.children.length > 0) {
+        const obj = houseGroup.children[0];
+        obj.traverse((c) => {
+          if (c.isMesh && c.geometry) c.geometry.dispose();
+        });
+        houseGroup.remove(obj);
+      }
+      interactiveMeshes = [];
+
+      const groundSlab = new THREE.Mesh(new THREE.BoxGeometry(totalW, 0.35, totalD), slabMat);
+      groundSlab.position.set(0, 0.175, 0);
+      houseGroup.add(groundSlab);
+      tagPart(groundSlab, "floors");
+
+      const liwanFloor = new THREE.Mesh(new THREE.BoxGeometry(liwanW, 0.08, liwanD), liwanFloorMat);
+      liwanFloor.position.set(0, 0.38, 0.6);
+      houseGroup.add(liwanFloor);
+      tagPart(liwanFloor, "liwan");
+
+      function addFloorLevel(levelIndex) {
+        const yBase = 0.35 + levelIndex * floorH;
+        const roomW = (totalW - liwanW) / 2;
+
+        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, floorH, totalD), stoneMat);
+        leftWall.position.set(-totalW / 2 + 0.225, yBase + floorH / 2, 0);
+        houseGroup.add(leftWall);
+        tagPart(leftWall, "floors");
+
+        const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, floorH, totalD), stoneMat);
+        rightWall.position.set(totalW / 2 - 0.225, yBase + floorH / 2, 0);
+        houseGroup.add(rightWall);
+        tagPart(rightWall, "floors");
+
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(totalW, floorH, 0.45), stoneMat);
+        backWall.position.set(0, yBase + floorH / 2, -totalD / 2 + 0.225);
+        houseGroup.add(backWall);
+        tagPart(backWall, "liwan");
+
+        const leftDiv = new THREE.Mesh(new THREE.BoxGeometry(0.35, floorH, totalD - 2.6), warmStoneMat);
+        leftDiv.position.set(-liwanW / 2, yBase + floorH / 2, -1.1);
+        houseGroup.add(leftDiv);
+        tagPart(leftDiv, "liwan");
+
+        const rightDiv = new THREE.Mesh(new THREE.BoxGeometry(0.35, floorH, totalD - 2.6), warmStoneMat);
+        rightDiv.position.set(liwanW / 2, yBase + floorH / 2, -1.1);
+        houseGroup.add(rightDiv);
+        tagPart(rightDiv, "liwan");
+
+        const frontLeftPier = new THREE.Mesh(new THREE.BoxGeometry(roomW + 0.18, floorH, 0.45), stoneMat);
+        frontLeftPier.position.set(-totalW / 2 + (roomW + 0.18) / 2, yBase + floorH / 2, totalD / 2 - 0.225);
+        houseGroup.add(frontLeftPier);
+        tagPart(frontLeftPier, "facade");
+
+        const frontRightPier = new THREE.Mesh(new THREE.BoxGeometry(roomW + 0.18, floorH, 0.45), stoneMat);
+        frontRightPier.position.set(totalW / 2 - (roomW + 0.18) / 2, yBase + floorH / 2, totalD / 2 - 0.225);
+        houseGroup.add(frontRightPier);
+        tagPart(frontRightPier, "facade");
+
+        const midCol = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, floorH - 0.55, 16), warmStoneMat);
+        midCol.position.set(0, yBase + (floorH - 0.55) / 2, totalD / 2 - 0.225);
+        houseGroup.add(midCol);
+        tagPart(midCol, "facade");
+
+        const archLintel = new THREE.Mesh(new THREE.BoxGeometry(liwanW + 0.2, 0.55, 0.5), warmStoneMat);
+        archLintel.position.set(0, yBase + floorH - 0.275, totalD / 2 - 0.225);
+        houseGroup.add(archLintel);
+        tagPart(archLintel, "facade");
+      }
+
+      addFloorLevel(0);
+
+      const stairsGroup = new THREE.Group();
+      const stepCount = 11;
+      const stepRise = (floorH + 0.16) / stepCount;
+      for (let i = 0; i < stepCount; i++) {
+        const step = new THREE.Mesh(
+          new THREE.BoxGeometry(Math.min(1.15, liwanW * 0.35), stepRise, 0.36),
+          woodMat
+        );
+        step.position.set(
+          -liwanW / 2 + Math.min(1.15, liwanW * 0.35) / 2 + 0.2,
+          0.35 + stepRise / 2 + i * stepRise,
+          -2.2 + i * 0.34
+        );
+        stairsGroup.add(step);
+      }
+      houseGroup.add(stairsGroup);
+      tagPart(stairsGroup, "stairs");
+
+      const midSlab = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.3, 0.32, totalD + 0.3), slabMat);
+      midSlab.position.set(0, 0.35 + floorH + 0.16, 0);
+      houseGroup.add(midSlab);
+      tagPart(midSlab, "floors");
+
+      addFloorLevel(1);
+
+      roofGroup = new THREE.Group();
+      const roofBaseY = 0.35 + floorH * 2 + 0.32;
+      const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.5, 0.35, totalD + 0.5), roofCapMat);
+      roofSlab.position.set(0, roofBaseY + 0.175, 0);
+      roofGroup.add(roofSlab);
+
+      const parapetFront = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.5, 0.55, 0.25), stoneMat);
+      parapetFront.position.set(0, roofBaseY + 0.35 + 0.275, (totalD + 0.5) / 2 - 0.125);
+      roofGroup.add(parapetFront);
+
+      const parapetBack = parapetFront.clone();
+      parapetBack.position.z = -(totalD + 0.5) / 2 + 0.125;
+      roofGroup.add(parapetBack);
+
+      const parapetLeft = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.55, totalD + 0.5), stoneMat);
+      parapetLeft.position.set(-(totalW + 0.5) / 2 + 0.125, roofBaseY + 0.35 + 0.275, 0);
+      roofGroup.add(parapetLeft);
+
+      const parapetRight = parapetLeft.clone();
+      parapetRight.position.x = (totalW + 0.5) / 2 - 0.125;
+      roofGroup.add(parapetRight);
+
+      roofGroup.position.y = targetRoofOffset;
+      houseGroup.add(roofGroup);
+      tagPart(roofGroup, "roof");
+    }
+
+    const infoData = {
+      liwan: {
+        title: "فضاء الليوان المركزي",
+        body: "القلب المعماري للبيت التقليدي؛ يمكنكِ تعديل عرضه بالسلايدر لملاحظة كيف يؤثر اتساع الليوان على مساحة الغرف الجانبية وتناسب الواجهة."
+      },
+      facade: {
+        title: "الواجهة الحجرية والأقواس",
+        body: "تعتمد على الحجر الجيري المحلي والأعمدة والعقود التي تتمدد أو تضيق مع تغيير عرض الليوان وارتفاع الطابق."
+      },
+      stairs: {
+        title: "الدرج وحركة الانتقال",
+        body: "يتكيّف ارتفاع درجات السلم تلقائياً مع سلايدر ارتفاع الطابق للوصول إلى البلاطة العلوية بسلاسة."
+      },
+      floors: {
+        title: "الطابقان والغرف الجانبية",
+        body: "تتوزع الغرف على جانبي الليوان عبر طابقين؛ ومع زيادة عرض الليوان تتقلص مساحة الغرف الجانبية للمحافظة على عرض المبنى الكلي."
+      },
+      roof: {
+        title: "السقف وحركة الطبقات",
+        body: "استخدمي سلايدر السقف لرفعه تدريجياً واستكشاف البنية الداخلية لفضاء الليوان والدرج والطابق العلوي."
+      }
+    };
+
+    const roofSlider = document.getElementById("roofSlider");
+    const roofVal = document.getElementById("roofVal");
+    const heightSlider = document.getElementById("heightSlider");
+    const heightVal = document.getElementById("heightVal");
+    const liwanWidthSlider = document.getElementById("liwanWidthSlider");
+    const liwanWidthVal = document.getElementById("liwanWidthVal");
+    const toggleRotBtn = document.getElementById("toggleRotBtn");
+    const resetCamBtn = document.getElementById("resetCamBtn");
+    const infoCard = document.getElementById("infoCard");
+    const cardTitle = document.getElementById("cardTitle");
+    const cardBody = document.getElementById("cardBody");
+    const closeCardBtn = document.getElementById("closeCardBtn");
+    const chips = document.querySelectorAll(".chip-btn");
+
+    let autoRotate = false;
+
+    buildHouse(Number(heightSlider.value), Number(liwanWidthSlider.value));
+
+    roofSlider.addEventListener("input", () => {
+      const pct = Number(roofSlider.value);
+      roofVal.textContent = pct + "%";
+      targetRoofOffset = (pct / 100) * 5.5;
+    });
+
+    function updateGeometry() {
+      const h = Number(heightSlider.value);
+      const lw = Number(liwanWidthSlider.value);
+      heightVal.textContent = h.toFixed(1) + " م";
+      liwanWidthVal.textContent = lw.toFixed(1) + " م";
+      buildHouse(h, lw);
+    }
+
+    heightSlider.addEventListener("input", updateGeometry);
+    liwanWidthSlider.addEventListener("input", updateGeometry);
+
+    toggleRotBtn.addEventListener("click", () => {
+      autoRotate = !autoRotate;
+      toggleRotBtn.classList.toggle("active", autoRotate);
+      toggleRotBtn.textContent = autoRotate ? "إيقاف الدوران" : "تشغيل الدوران";
+    });
+
+    resetCamBtn.addEventListener("click", () => {
+      camera.position.copy(defaultCamPos);
+      controls.target.set(0, 2.8, 0);
+      controls.update();
+    });
+
+    function openInfo(partKey) {
+      const item = infoData[partKey];
+      if (!item) return;
+      cardTitle.textContent = item.title;
+      cardBody.textContent = item.body;
+      infoCard.classList.add("open");
+      chips.forEach((btn) => btn.classList.toggle("active", btn.dataset.part === partKey));
+    }
+
+    chips.forEach((btn) => {
+      btn.addEventListener("click", () => openInfo(btn.dataset.part));
+    });
+
+    closeCardBtn.addEventListener("click", () => {
+      infoCard.classList.remove("open");
+      chips.forEach((btn) => btn.classList.remove("active"));
+    });
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener("pointerup", (e) => {
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 6) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.part) {
+        openInfo(hits[0].object.userData.part);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (roofGroup) {
+        roofGroup.position.y += (targetRoofOffset - roofGroup.position.y) * 0.12;
+      }
+      if (autoRotate) {
+        houseGroup.rotation.y += 0.004;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
