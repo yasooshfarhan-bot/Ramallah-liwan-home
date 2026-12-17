@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -42,7 +43,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-width: 440px;
+      max-width: 450px;
       pointer-events: none;
     }
     .title-box {
@@ -228,13 +229,13 @@
     <div class="left-stack">
       <div class="title-box">
         <h1>بيت الليوان — دراسة حالة: بيت عائلة خلف (رام الله)</h1>
-        <p>نموذج 3D تفاعلي • زوايا عرض، حركة الشمس والظلال، مقطع 3D، أقواس، وقرميد</p>
+        <p>شرفة ودرج خارجي، حزام حجري فاتح، أباجورات بيضاء، علية قرميدية، ومقطع 3D</p>
       </div>
 
       <div class="views-box">
         <button class="view-btn active" data-view="iso" type="button">منظور 3D</button>
-        <button class="view-btn" data-view="front" type="button">الواجهة والأقواس</button>
-        <button class="view-btn" data-view="liwan" type="button">مבט من الليوان</button>
+        <button class="view-btn" data-view="front" type="button">الواجهة والشرفة</button>
+        <button class="view-btn" data-view="liwan" type="button">داخل الليوان</button>
         <button class="view-btn" data-view="top" type="button">مسقط علوي</button>
         <button class="view-btn" id="cutawayBtn" type="button">مقطع 3D داخلي</button>
       </div>
@@ -282,11 +283,11 @@
     </div>
 
     <div class="chips-row">
+      <button class="chip-btn" data-part="balcony" type="button">الشرفة والدرج الخارجي</button>
+      <button class="chip-btn" data-part="facade" type="button">المداميك والأحزمة الحجرية</button>
+      <button class="chip-btn" data-part="windows" type="button">الأباجورات البيضاء والشبابيك</button>
       <button class="chip-btn" data-part="liwan" type="button">فضاء الليوان المركزي</button>
-      <button class="chip-btn" data-part="facade" type="button">الواجهة الحجرية والأقواس</button>
-      <button class="chip-btn" data-part="stairs" type="button">الدرج الداخلي</button>
-      <button class="chip-btn" data-part="floors" type="button">الطابقان والغرف</button>
-      <button class="chip-btn" data-part="roof" type="button">سقف القرميد المائل</button>
+      <button class="chip-btn" data-part="roof" type="button">سقف القرميد والعلية</button>
     </div>
   </div>
 
@@ -305,9 +306,8 @@
 
     const container = document.getElementById("canvas-wrap");
     const scene = new THREE.Scene();
-    const bgColor = new THREE.Color("#231f1c");
-    scene.background = bgColor.clone();
-    scene.fog = new THREE.FogExp2("#231f1c", 0.015);
+    scene.background = new THREE.Color("#231f1c");
+    scene.fog = new THREE.FogExp2("#231f1c", 0.014);
 
     const camera = new THREE.PerspectiveCamera(
       45,
@@ -315,8 +315,8 @@
       0.1,
       140
     );
-    const defaultCamPos = new THREE.Vector3(14.5, 11.2, 16);
-    const defaultTarget = new THREE.Vector3(0, 3.2, 0);
+    const defaultCamPos = new THREE.Vector3(15.5, 11.5, 18.5);
+    const defaultTarget = new THREE.Vector3(0, 3.3, 0.5);
     camera.position.copy(defaultCamPos);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -332,25 +332,24 @@
     controls.target.copy(defaultTarget);
     controls.maxPolarAngle = Math.PI * 0.495;
     controls.minDistance = 2.5;
-    controls.maxDistance = 42;
+    controls.maxDistance = 45;
 
     // إضاءة الشمس والظلال
     const hemiLight = new THREE.HemisphereLight("#fffbeb", "#44403c", 1.15);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight("#fff1d0", 1.85);
+    const sunLight = new THREE.DirectionalLight("#fff1d0", 1.9);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.set(1024, 1024);
     sunLight.shadow.camera.near = 2;
     sunLight.shadow.camera.far = 55;
-    const shadowBound = 15;
+    const shadowBound = 16;
     sunLight.shadow.camera.left = -shadowBound;
     sunLight.shadow.camera.right = shadowBound;
     sunLight.shadow.camera.top = shadowBound;
     sunLight.shadow.camera.bottom = -shadowBound;
     scene.add(sunLight);
 
-    // قرص الشمس البصري في المشهد
     const sunDisc = new THREE.Mesh(
       new THREE.SphereGeometry(0.65, 16, 16),
       new THREE.MeshBasicMaterial({ color: "#fde047" })
@@ -359,25 +358,28 @@
 
     // الأرضية
     const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(70, 70),
+      new THREE.PlaneGeometry(75, 75),
       new THREE.MeshStandardMaterial({ color: "#3b332c", roughness: 0.95 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
 
-    const grid = new THREE.GridHelper(26, 26, "#78716c", "#44403c");
+    const grid = new THREE.GridHelper(28, 28, "#78716c", "#44403c");
     grid.position.y = 0.01;
     scene.add(grid);
 
-    // الخامات
-    const stoneMat = new THREE.MeshStandardMaterial({ color: "#d6c3a5", roughness: 0.85 });
-    const warmStoneMat = new THREE.MeshStandardMaterial({ color: "#c7b08e", roughness: 0.82 });
-    const archStoneMat = new THREE.MeshStandardMaterial({ color: "#dfd0b6", roughness: 0.78 });
+    // الخامات (متدرجة حسب الصورة)
+    const lowerStoneMat = new THREE.MeshStandardMaterial({ color: "#c2a885", roughness: 0.92 }); // حجر خشن للقاعدة
+    const upperStoneMat = new THREE.MeshStandardMaterial({ color: "#d8c3a5", roughness: 0.80 }); // حجر مشذّب للطابق العلوي
+    const beltStoneMat = new THREE.MeshStandardMaterial({ color: "#ebe1d1", roughness: 0.68 });  // الحزام الحجري الفاتح والكورنيش
     const liwanFloorMat = new THREE.MeshStandardMaterial({ color: "#b89f7d", roughness: 0.65 });
     const slabMat = new THREE.MeshStandardMaterial({ color: "#a89274", roughness: 0.88 });
-    const woodMat = new THREE.MeshStandardMaterial({ color: "#6b4423", roughness: 0.75 });
-    const tileMat = new THREE.MeshStandardMaterial({ color: "#9e3b24", roughness: 0.72 });
+    const woodDoorMat = new THREE.MeshStandardMaterial({ color: "#3f2818", roughness: 0.78 });
+    const shutterWhiteMat = new THREE.MeshStandardMaterial({ color: "#ece9e1", roughness: 0.60 }); // أباجورات بيضاء
+    const ironBlackMat = new THREE.MeshStandardMaterial({ color: "#1c1c1e", roughness: 0.45, metalness: 0.65 }); // درابزين حديدي أسود
+    const glassMat = new THREE.MeshStandardMaterial({ color: "#324552", roughness: 0.25, metalness: 0.25 });
+    const tileMat = new THREE.MeshStandardMaterial({ color: "#a04028", roughness: 0.74 });
     const tileRibMat = new THREE.MeshStandardMaterial({ color: "#802d1b", roughness: 0.78 });
     const ridgeMat = new THREE.MeshStandardMaterial({ color: "#6e2515", roughness: 0.75 });
 
@@ -408,111 +410,139 @@
       });
     }
 
-    // قوس حجري منحني
-    function createArchMesh(span, archHeight, thickness, depth, material) {
-      const halfSpan = span / 2;
-      const outerHalf = halfSpan + thickness;
-      const topOuterY = archHeight + thickness;
+    // نافذة مقوسة بأباجورات بيضاء وإطار حجري
+    function createArchedShutterWindow(w, h, hasShutters = true) {
+      const g = new THREE.Group();
+      const radius = w / 2;
+      const rectH = Math.max(0.25, h - radius);
 
-      const shape = new THREE.Shape();
-      shape.moveTo(-outerHalf, 0);
-      shape.lineTo(-halfSpan, 0);
-      shape.absarc(0, 0, halfSpan, Math.PI, 0, true);
-      shape.lineTo(outerHalf, 0);
-      shape.lineTo(outerHalf, topOuterY);
-      shape.lineTo(-outerHalf, topOuterY);
-      shape.closePath();
+      // إطار خارجي مقوّس بارز
+      const frameShape = new THREE.Shape();
+      frameShape.moveTo(-w / 2 - 0.1, -rectH / 2);
+      frameShape.lineTo(w / 2 + 0.1, -rectH / 2);
+      frameShape.lineTo(w / 2 + 0.1, rectH / 2);
+      frameShape.absarc(0, rectH / 2, radius + 0.1, 0, Math.PI, false);
+      frameShape.closePath();
 
-      const geo = new THREE.ExtrudeGeometry(shape, {
-        depth,
-        bevelEnabled: true,
-        bevelThickness: 0.03,
-        bevelSize: 0.03,
-        bevelSegments: 2,
-        curveSegments: 28
-      });
-      geo.translate(0, 0, -depth / 2);
-      return new THREE.Mesh(geo, material);
-    }
+      const frameGeo = new THREE.ExtrudeGeometry(frameShape, { depth: 0.14, bevelEnabled: false, curveSegments: 20 });
+      const frameMesh = new THREE.Mesh(frameGeo, beltStoneMat);
+      frameMesh.position.z = -0.02;
+      g.add(frameMesh);
 
-    // سقف قرميد مائل
-    function buildPitchedTileRoof(width, depth, baseY) {
-      const group = new THREE.Group();
-      const overhangX = 0.65;
-      const overhangZ = 0.65;
-      const roofW = width + overhangX * 2;
-      const roofD = depth + overhangZ * 2;
-      const ridgeH = 2.05;
+      // العتبة الحجرية
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.34, 0.1, 0.24), beltStoneMat);
+      sill.position.set(0, -rectH / 2 - 0.04, 0.06);
+      g.add(sill);
 
-      const baseBeam = new THREE.Mesh(new THREE.BoxGeometry(width + 0.45, 0.24, depth + 0.45), warmStoneMat);
-      baseBeam.position.set(0, baseY + 0.12, 0);
-      group.add(baseBeam);
+      // محتوى النافذة (أباجورات بيضاء أو زجاج بحماية حديدية)
+      const innerShape = new THREE.Shape();
+      innerShape.moveTo(-w / 2 + 0.04, -rectH / 2 + 0.04);
+      innerShape.lineTo(w / 2 - 0.04, -rectH / 2 + 0.04);
+      innerShape.lineTo(w / 2 - 0.04, rectH / 2);
+      innerShape.absarc(0, rectH / 2, Math.max(0.1, radius - 0.04), 0, Math.PI, false);
+      innerShape.closePath();
 
-      const gableShape = new THREE.Shape();
-      gableShape.moveTo(-depth / 2, 0);
-      gableShape.lineTo(depth / 2, 0);
-      gableShape.lineTo(0, ridgeH - 0.08);
-      gableShape.closePath();
+      const innerGeo = new THREE.ExtrudeGeometry(innerShape, { depth: 0.1, bevelEnabled: false, curveSegments: 20 });
+      const innerMesh = new THREE.Mesh(innerGeo, hasShutters ? shutterWhiteMat : glassMat);
+      innerMesh.position.z = 0.04;
+      g.add(innerMesh);
 
-      const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 0.3, bevelEnabled: false });
-      gableGeo.rotateY(Math.PI / 2);
-
-      const leftGable = new THREE.Mesh(gableGeo, stoneMat);
-      leftGable.position.set(-width / 2, baseY + 0.2, 0);
-      group.add(leftGable);
-
-      const rightGable = new THREE.Mesh(gableGeo, stoneMat);
-      rightGable.position.set(width / 2 - 0.3, baseY + 0.2, 0);
-      group.add(rightGable);
-
-      const halfSpanZ = roofD / 2;
-      const slopeLen = Math.hypot(halfSpanZ, ridgeH);
-      const slopeAngle = Math.atan2(ridgeH, halfSpanZ);
-      const slopeGeo = new THREE.BoxGeometry(roofW, 0.14, slopeLen);
-
-      const frontSlope = new THREE.Mesh(slopeGeo, tileMat);
-      frontSlope.position.set(0, baseY + 0.22 + ridgeH / 2, halfSpanZ / 2);
-      frontSlope.rotation.x = slopeAngle;
-      group.add(frontSlope);
-
-      const backSlope = new THREE.Mesh(slopeGeo, tileMat);
-      backSlope.position.set(0, baseY + 0.22 + ridgeH / 2, -halfSpanZ / 2);
-      backSlope.rotation.x = -slopeAngle;
-      group.add(backSlope);
-
-      const ribCount = 19;
-      const ribSpacing = roofW / ribCount;
-      const ribGeo = new THREE.CylinderGeometry(0.08, 0.08, slopeLen + 0.05, 8);
-      ribGeo.rotateX(Math.PI / 2);
-
-      for (let i = 0; i <= ribCount; i++) {
-        const xPos = -roofW / 2 + i * ribSpacing;
-
-        const ribFront = new THREE.Mesh(ribGeo, tileRibMat);
-        ribFront.position.set(xPos, baseY + 0.30 + ridgeH / 2, halfSpanZ / 2);
-        ribFront.rotation.x = slopeAngle;
-        group.add(ribFront);
-
-        const ribBack = new THREE.Mesh(ribGeo, tileRibMat);
-        ribBack.position.set(xPos, baseY + 0.30 + ridgeH / 2, -halfSpanZ / 2);
-        ribBack.rotation.x = -slopeAngle;
-        group.add(ribBack);
+      // خط الفصل العمودي أو قضبان الحماية
+      if (hasShutters) {
+        const split = new THREE.Mesh(new THREE.BoxGeometry(0.03, rectH + radius - 0.1, 0.12), lowerStoneMat);
+        split.position.set(0, 0.12, 0.06);
+        g.add(split);
+      } else {
+        for (let i = -1; i <= 1; i++) {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(0.03, rectH + radius * 0.7, 0.04), ironBlackMat);
+          bar.position.set(i * (w * 0.24), 0.1, 0.13);
+          g.add(bar);
+        }
       }
 
-      const ridgeCap = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.16, 0.16, roofW + 0.12, 10),
-        ridgeMat
+      return g;
+    }
+
+    // سقف قرميد مائل + علية/قبة علوية في الوسط + جملون حجري مثلث في الأمام
+    function buildKhalafRoof(width, depth, baseY) {
+      const group = new THREE.Group();
+      const roofH = 2.05;
+
+      // السقف الهرمي الرئيسي (أربعة سفوح)
+      const mainPyramid = new THREE.Mesh(
+        new THREE.ConeGeometry(Math.hypot(width, depth) * 0.56, roofH, 4),
+        tileMat
       );
-      ridgeCap.rotation.z = Math.PI / 2;
-      ridgeCap.position.set(0, baseY + 0.24 + ridgeH, 0);
-      group.add(ridgeCap);
+      mainPyramid.rotation.y = Math.PI / 4;
+      mainPyramid.scale.set(width / depth, 1, 1);
+      mainPyramid.position.set(0, baseY + roofH / 2, 0);
+      group.add(mainPyramid);
+
+      // العلية القرميدية الوسطى (Monitor / Skylight Cupola)
+      const cupolaW = width * 0.52;
+      const cupolaD = depth * 0.50;
+      const cupolaBaseY = baseY + roofH * 0.52;
+      const cupolaWalls = new THREE.Mesh(
+        new THREE.BoxGeometry(cupolaW, 0.65, cupolaD),
+        upperStoneMat
+      );
+      cupolaWalls.position.set(0, cupolaBaseY + 0.32, 0);
+      group.add(cupolaWalls);
+
+      const cupolaRoof = new THREE.Mesh(
+        new THREE.ConeGeometry(Math.hypot(cupolaW, cupolaD) * 0.58, 0.95, 4),
+        tileRibMat
+      );
+      cupolaRoof.rotation.y = Math.PI / 4;
+      cupolaRoof.scale.set(cupolaW / cupolaD, 1, 1);
+      cupolaRoof.position.set(0, cupolaBaseY + 0.65 + 0.45, 0);
+      group.add(cupolaRoof);
+
+      // الجملون الحجري المثلث في أعلى الواجهة الأمامية
+      const gableW = 3.2;
+      const gableH = 1.65;
+      const gableShape = new THREE.Shape();
+      gableShape.moveTo(-gableW / 2, 0);
+      gableShape.lineTo(gableW / 2, 0);
+      gableShape.lineTo(gableW / 2, gableH * 0.62);
+      gableShape.lineTo(0, gableH);
+      gableShape.lineTo(-gableW / 2, gableH * 0.62);
+      gableShape.closePath();
+
+      const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: 1.6, bevelEnabled: false });
+      const gableWall = new THREE.Mesh(gableGeo, upperStoneMat);
+      gableWall.position.set(0, baseY - 0.05, depth / 2 - 1.5);
+      group.add(gableWall);
+
+      // نافذة مزدوجة صغيرة في وسط الجملون الحجري
+      const gableWin = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.72, 0.12), shutterWhiteMat);
+      gableWin.position.set(0, baseY + 0.62, depth / 2 + 0.11);
+      group.add(gableWin);
+
+      // إفريز قرميدي صغير فوق المثلث الحجري
+      const leftCap = new THREE.Mesh(new THREE.BoxGeometry(gableW * 0.58, 0.12, 1.8), ridgeMat);
+      leftCap.position.set(-gableW * 0.25, baseY + gableH * 0.82, depth / 2 - 0.7);
+      leftCap.rotation.z = Math.atan2(gableH * 0.38, gableW / 2);
+      group.add(leftCap);
+
+      const rightCap = new THREE.Mesh(new THREE.BoxGeometry(gableW * 0.58, 0.12, 1.8), ridgeMat);
+      rightCap.position.set(gableW * 0.25, baseY + gableH * 0.82, depth / 2 - 0.7);
+      rightCap.rotation.z = -Math.atan2(gableH * 0.38, gableW / 2);
+      group.add(rightCap);
+
+      // سارية معدنية رفيعة في القمة
+      const antenna = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.025, 0.035, 2.6, 8),
+        ironBlackMat
+      );
+      antenna.position.set(0, cupolaBaseY + 2.3, 0);
+      group.add(antenna);
 
       return group;
     }
 
-    const totalW = 11.2;
+    const totalW = 11.4;
     const totalD = 8.4;
-    const liwanD = 5.4;
 
     function buildHouse(floorH, liwanW) {
       while (houseGroup.children.length > 0) {
@@ -525,131 +555,150 @@
       interactiveMeshes = [];
       cutawayMeshes = [];
 
-      const groundSlab = new THREE.Mesh(new THREE.BoxGeometry(totalW, 0.35, totalD), slabMat);
+      const zFront = totalD / 2;
+      const midY = 0.35 + floorH;
+
+      // القاعدة الأرضية
+      const groundSlab = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.4, 0.35, totalD + 0.4), lowerStoneMat);
       groundSlab.position.set(0, 0.175, 0);
       houseGroup.add(groundSlab);
-      tagPart(groundSlab, "floors");
+      tagPart(groundSlab, "facade");
 
-      const liwanFloor = new THREE.Mesh(new THREE.BoxGeometry(liwanW, 0.08, liwanD), liwanFloorMat);
-      liwanFloor.position.set(0, 0.38, 0.6);
+      // === الطابق السفلي (حجر خشن) ===
+      const lowerBody = new THREE.Mesh(new THREE.BoxGeometry(totalW, floorH, totalD), lowerStoneMat);
+      lowerBody.position.set(0, 0.35 + floorH / 2, 0);
+      houseGroup.add(lowerBody);
+      tagPart(lowerBody, "facade", true);
+
+      // الحزام الحجري الفاتح الفاصل بين الطابقين
+      const midBelt = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.24, 0.22, totalD + 0.24), beltStoneMat);
+      midBelt.position.set(0, midY + 0.11, 0);
+      houseGroup.add(midBelt);
+      tagPart(midBelt, "facade");
+
+      // === الطابق العلوي (حجر مشذّب أفتح) ===
+      const upperBaseY = midY + 0.22;
+      const upperBody = new THREE.Mesh(new THREE.BoxGeometry(totalW, floorH, totalD), upperStoneMat);
+      upperBody.position.set(0, upperBaseY + floorH / 2, 0);
+      houseGroup.add(upperBody);
+      tagPart(upperBody, "liwan", true);
+
+      // الجدران الداخلية المكشوفة عند تفعيل المقطع 3D
+      const liwanFloor = new THREE.Mesh(new THREE.BoxGeometry(liwanW, 0.12, totalD - 0.6), liwanFloorMat);
+      liwanFloor.position.set(0, upperBaseY + 0.06, 0);
       houseGroup.add(liwanFloor);
       tagPart(liwanFloor, "liwan");
 
-      function addFloorLevel(levelIndex) {
-        const yBase = 0.35 + levelIndex * floorH;
-        const roomW = (totalW - liwanW) / 2;
-        const zFront = totalD / 2 - 0.225;
+      // الكورنيش الحجري العلوي أسفل القرميد
+      const topCornice = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.35, 0.24, totalD + 0.35), beltStoneMat);
+      topCornice.position.set(0, upperBaseY + floorH + 0.12, 0);
+      houseGroup.add(topCornice);
+      tagPart(topCornice, "facade");
 
-        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, floorH, totalD), stoneMat);
-        leftWall.position.set(-totalW / 2 + 0.225, yBase + floorH / 2, 0);
-        houseGroup.add(leftWall);
-        tagPart(leftWall, "floors");
+      // === الشرفة الخارجية المحمولة على أعمدة والدرابزين الحديدي الأسود ===
+      const balconyW = Math.max(4.4, liwanW + 1.4);
+      const balconyD = 2.6;
+      const balY = upperBaseY;
+      const balZ = zFront + balconyD / 2;
 
-        const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.45, floorH, totalD), stoneMat);
-        rightWall.position.set(totalW / 2 - 0.225, yBase + floorH / 2, 0);
-        houseGroup.add(rightWall);
-        tagPart(rightWall, "floors");
+      const balSlab = new THREE.Mesh(new THREE.BoxGeometry(balconyW, 0.22, balconyD), beltStoneMat);
+      balSlab.position.set(0, balY + 0.11, balZ);
+      houseGroup.add(balSlab);
+      tagPart(balSlab, "balcony");
 
-        const backWall = new THREE.Mesh(new THREE.BoxGeometry(totalW, floorH, 0.45), stoneMat);
-        backWall.position.set(0, yBase + floorH / 2, -totalD / 2 + 0.225);
-        houseGroup.add(backWall);
-        tagPart(backWall, "liwan");
+      // عمودان حجريان أسفل الشرفة
+      [-balconyW / 2 + 0.45, balconyW / 2 - 0.45].forEach((xPos) => {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.46, floorH + 0.2, 0.46), lowerStoneMat);
+        col.position.set(xPos, 0.35 + (floorH + 0.2) / 2, zFront + balconyD - 0.45);
+        houseGroup.add(col);
+        tagPart(col, "balcony");
+      });
 
-        // الجدران الفاصلة بين الليوان والغرف (تختفي في وضع المقطع 3D لكشف الداخل)
-        const leftDiv = new THREE.Mesh(new THREE.BoxGeometry(0.35, floorH, totalD - 2.6), warmStoneMat);
-        leftDiv.position.set(-liwanW / 2, yBase + floorH / 2, -1.1);
-        houseGroup.add(leftDiv);
-        tagPart(leftDiv, "liwan", true);
+      // الدرابزين الحديدي الأسود حول الشرفة
+      const railH = 0.95;
+      const frontRailTop = new THREE.Mesh(new THREE.BoxGeometry(balconyW, 0.06, 0.06), ironBlackMat);
+      frontRailTop.position.set(0, balY + 0.22 + railH, zFront + balconyD - 0.06);
+      houseGroup.add(frontRailTop);
+      tagPart(frontRailTop, "balcony");
 
-        const rightDiv = new THREE.Mesh(new THREE.BoxGeometry(0.35, floorH, totalD - 2.6), warmStoneMat);
-        rightDiv.position.set(liwanW / 2, yBase + floorH / 2, -1.1);
-        houseGroup.add(rightDiv);
-        tagPart(rightDiv, "liwan", true);
-
-        const pierW = Math.max(0.55, roomW - 0.2);
-        const frontLeftPier = new THREE.Mesh(new THREE.BoxGeometry(pierW, floorH, 0.45), stoneMat);
-        frontLeftPier.position.set(-liwanW / 2 - pierW / 2, yBase + floorH / 2, zFront);
-        houseGroup.add(frontLeftPier);
-        tagPart(frontLeftPier, "facade");
-
-        const frontRightPier = new THREE.Mesh(new THREE.BoxGeometry(pierW, floorH, 0.45), stoneMat);
-        frontRightPier.position.set(liwanW / 2 + pierW / 2, yBase + floorH / 2, zFront);
-        houseGroup.add(frontRightPier);
-        tagPart(frontRightPier, "facade");
-
-        const archRadius = Math.min(Math.max(0.9, liwanW / 2 - 0.32) / 2, floorH * 0.46);
-        const colHeight = Math.max(1.2, floorH - archRadius - 0.35);
-
-        const midCol = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.22, 0.26, colHeight, 20),
-          warmStoneMat
-        );
-        midCol.position.set(0, yBase + colHeight / 2, zFront);
-        houseGroup.add(midCol);
-        tagPart(midCol, "facade");
-
-        const colBase = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.18, 0.62), archStoneMat);
-        colBase.position.set(0, yBase + 0.09, zFront);
-        houseGroup.add(colBase);
-        tagPart(colBase, "facade");
-
-        const colCap = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.18, 0.66), archStoneMat);
-        colCap.position.set(0, yBase + colHeight + 0.09, zFront);
-        houseGroup.add(colCap);
-        tagPart(colCap, "facade");
-
-        const leftArch = createArchMesh(archRadius * 2, archRadius, 0.26, 0.46, archStoneMat);
-        leftArch.position.set(-liwanW / 4 - 0.04, yBase + colHeight + 0.14, zFront);
-        houseGroup.add(leftArch);
-        tagPart(leftArch, "facade");
-
-        const rightArch = createArchMesh(archRadius * 2, archRadius, 0.26, 0.46, archStoneMat);
-        rightArch.position.set(liwanW / 4 + 0.04, yBase + colHeight + 0.14, zFront);
-        houseGroup.add(rightArch);
-        tagPart(rightArch, "facade");
-
-        const topBandY = yBase + colHeight + archRadius + 0.42;
-        const bandH = Math.max(0.22, (yBase + floorH) - topBandY + 0.1);
-        if (bandH > 0.05) {
-          const topBand = new THREE.Mesh(
-            new THREE.BoxGeometry(liwanW + 0.3, bandH, 0.48),
-            warmStoneMat
-          );
-          topBand.position.set(0, (yBase + floorH) - bandH / 2, zFront);
-          houseGroup.add(topBand);
-          tagPart(topBand, "facade");
-        }
+      const barCount = Math.floor(balconyW / 0.28);
+      for (let i = 0; i <= barCount; i++) {
+        const x = -balconyW / 2 + (i / barCount) * balconyW;
+        const picket = new THREE.Mesh(new THREE.BoxGeometry(0.035, railH, 0.035), ironBlackMat);
+        picket.position.set(x, balY + 0.22 + railH / 2, zFront + balconyD - 0.06);
+        houseGroup.add(picket);
       }
 
-      addFloorLevel(0);
+      const leftRailTop = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, balconyD), ironBlackMat);
+      leftRailTop.position.set(-balconyW / 2 + 0.06, balY + 0.22 + railH, balZ);
+      houseGroup.add(leftRailTop);
+      tagPart(leftRailTop, "balcony");
 
-      const stairsGroup = new THREE.Group();
-      const stepCount = 11;
-      const stepRise = (floorH + 0.16) / stepCount;
-      for (let i = 0; i < stepCount; i++) {
-        const step = new THREE.Mesh(
-          new THREE.BoxGeometry(Math.min(1.15, liwanW * 0.35), stepRise, 0.36),
-          woodMat
-        );
+      // الدرج الخارجي الجانبي الصاعد للشرفة (من الجهة اليمنى)
+      const stairCount = 11;
+      const stairRise = (balY + 0.15) / stairCount;
+      const stairStartX = balconyW / 2 + 0.2;
+      for (let i = 0; i < stairCount; i++) {
+        const step = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.12, 0.34), ironBlackMat);
         step.position.set(
-          -liwanW / 2 + Math.min(1.15, liwanW * 0.35) / 2 + 0.2,
-          0.35 + stepRise / 2 + i * stepRise,
-          -2.2 + i * 0.34
+          stairStartX + 0.55,
+          0.35 + i * stairRise,
+          zFront + balconyD - 0.45 - (stairCount - 1 - i) * 0.25
         );
-        stairsGroup.add(step);
+        houseGroup.add(step);
+        tagPart(step, "balcony");
       }
-      houseGroup.add(stairsGroup);
-      tagPart(stairsGroup, "stairs");
 
-      const midSlab = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.3, 0.32, totalD + 0.3), slabMat);
-      midSlab.position.set(0, 0.35 + floorH + 0.16, 0);
-      houseGroup.add(midSlab);
-      tagPart(midSlab, "floors");
+      // === الباب الرئيسي العلوي المقوّس فوق الشرفة ===
+      const doorW = 1.25;
+      const doorH = Math.min(2.35, floorH * 0.78);
+      const mainDoor = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.14), woodDoorMat);
+      mainDoor.position.set(0, balY + 0.22 + doorH / 2, zFront + 0.04);
+      houseGroup.add(mainDoor);
+      tagPart(mainDoor, "facade");
 
-      addFloorLevel(1);
+      const doorTransom = createArchedShutterWindow(doorW + 0.1, doorH * 0.36, false);
+      doorTransom.position.set(0, balY + 0.22 + doorH - 0.05, zFront + 0.02);
+      houseGroup.add(doorTransom);
+      tagPart(doorTransom, "facade");
 
-      const roofBaseY = 0.35 + floorH * 2 + 0.32;
-      roofGroup = buildPitchedTileRoof(totalW, totalD, roofBaseY);
+      // نوافذ الواجهة الأمامية المقوسة مع أباجورات بيضاء
+      const winH = Math.min(1.65, floorH * 0.55);
+      const winY = balY + floorH * 0.52;
+      [-3.85, -2.55, 2.55, 3.85].forEach((xPos) => {
+        const wFront = createArchedShutterWindow(0.82, winH, true);
+        wFront.position.set(xPos, winY, zFront + 0.02);
+        houseGroup.add(wFront);
+        tagPart(wFront, "windows");
+      });
+
+      // نوافذ سفلية مقوسة تحت الشرفة وعلى الجوانب
+      const lowWinY = 0.35 + floorH * 0.48;
+      [-3.4, 0, 3.4].forEach((xPos) => {
+        const wLow = createArchedShutterWindow(0.8, winH * 0.72, xPos !== 0);
+        wLow.position.set(xPos, lowWinY, zFront + 0.02);
+        houseGroup.add(wLow);
+        tagPart(wLow, "windows");
+      });
+
+      // نوافذ الواجهات الجانبية (أباجورات وحماية حديدية)
+      [-2.4, -0.8, 0.8, 2.4].forEach((zPos, idx) => {
+        const sideW = createArchedShutterWindow(0.72, winH * 0.88, idx % 2 === 0);
+        sideW.rotation.y = Math.PI / 2;
+        sideW.position.set(totalW / 2 + 0.02, winY, zPos);
+        houseGroup.add(sideW);
+        tagPart(sideW, "windows");
+
+        const sideWL = createArchedShutterWindow(0.72, winH * 0.88, true);
+        sideWL.rotation.y = -Math.PI / 2;
+        sideWL.position.set(-totalW / 2 - 0.02, winY, zPos);
+        houseGroup.add(sideWL);
+        tagPart(sideWL, "windows");
+      });
+
+      // سقف القرميد المائل + العلية + الجملون المثلث
+      const roofBaseY = upperBaseY + floorH + 0.24;
+      roofGroup = buildKhalafRoof(totalW, totalD, roofBaseY);
       roofGroup.position.y = targetRoofOffset;
       houseGroup.add(roofGroup);
       tagPart(roofGroup, "roof");
@@ -657,7 +706,6 @@
       applyCutawayState();
     }
 
-    // تحديث موقع الشمس ولون السماء والظلال حسب الساعة
     function updateSun(hourFloat) {
       const hrs = Math.floor(hourFloat);
       const mins = Math.round((hourFloat - hrs) * 60);
@@ -665,15 +713,12 @@
       const hh = mins === 60 ? String(hrs + 1).padStart(2, "0") : String(hrs).padStart(2, "0");
       document.getElementById("sunVal").textContent = `${hh}:${mm}`;
 
-      // زاوية الشمس من الشرق (6:00) إلى الغرب (18:30)
       const t = (hourFloat - 6) / 12.5;
       const angle = (t - 0.5) * Math.PI * 0.85;
-      const radius = 22;
-      const elevation = Math.max(2.5, Math.sin(t * Math.PI) * 18);
+      const radius = 24;
+      const elevation = Math.max(2.5, Math.sin(t * Math.PI) * 19);
 
-      const sx = Math.sin(angle) * radius;
-      const sz = Math.cos(angle) * 10 + 4;
-      sunLight.position.set(sx, elevation, sz);
+      sunLight.position.set(Math.sin(angle) * radius, elevation, Math.cos(angle) * 11 + 5);
       sunDisc.position.copy(sunLight.position);
 
       const daylight = Math.max(0.25, Math.sin(t * Math.PI));
@@ -686,13 +731,9 @@
       scene.fog.color.copy(scene.background);
     }
 
-    // انتقال سلس للكاميرا بين زوايا العرض
     let camAnim = null;
     function setCameraPreset(pos, target) {
-      camAnim = {
-        endPos: pos.clone(),
-        endTarget: target.clone()
-      };
+      camAnim = { endPos: pos.clone(), endTarget: target.clone() };
     }
 
     const viewButtons = document.querySelectorAll(".view-btn[data-view]");
@@ -702,13 +743,13 @@
         btn.classList.add("active");
         const v = btn.dataset.view;
         if (v === "iso") {
-          setCameraPreset(new THREE.Vector3(14.5, 11.2, 16), new THREE.Vector3(0, 3.2, 0));
+          setCameraPreset(new THREE.Vector3(15.5, 11.5, 18.5), new THREE.Vector3(0, 3.3, 0.5));
         } else if (v === "front") {
-          setCameraPreset(new THREE.Vector3(0, 4.2, 16.5), new THREE.Vector3(0, 3.6, 2));
+          setCameraPreset(new THREE.Vector3(0, 4.4, 18.5), new THREE.Vector3(0, 3.8, 2));
         } else if (v === "liwan") {
-          setCameraPreset(new THREE.Vector3(0, 2.5, 8.2), new THREE.Vector3(0, 2.6, -2.5));
+          setCameraPreset(new THREE.Vector3(0, 4.2, 8.8), new THREE.Vector3(0, 3.8, -1));
         } else if (v === "top") {
-          setCameraPreset(new THREE.Vector3(0.01, 22, 0.5), new THREE.Vector3(0, 2.5, 0));
+          setCameraPreset(new THREE.Vector3(0.01, 25, 0.5), new THREE.Vector3(0, 2.5, 0));
         }
       });
     });
@@ -720,31 +761,31 @@
       if (isCutaway && Number(roofSlider.value) < 35) {
         roofSlider.value = "45";
         roofVal.textContent = "45%";
-        targetRoofOffset = 0.45 * 5.8;
+        targetRoofOffset = 0.45 * 6.0;
       }
       applyCutawayState();
     });
 
     const infoData = {
-      liwan: {
-        title: "فضاء الليوان المركزي",
-        body: "القلب المعماري للبيت التقليدي؛ يجمع بين الغرف الجانبية، ويوفر تهوية وإضاءة طبيعية تتغير مع حركة الشمس والظلال."
+      balcony: {
+        title: "الشرفة والدرج الخارجي",
+        body: "شرفة أمامية محمولة على أعمدة حجرية محاطة بدرابزين حديدي أسود رفيع، ويصعد إليها درج خارجي جانبي معدني من الطابق الأرضي."
       },
       facade: {
-        title: "الواجهة الحجرية والأقواس المنحنية",
-        body: "تبرز الواجهة الحجرية أقواساً منحنية يرتكز وسطها على عمود حجري بتاج وقاعدة، وتشكّل ظلالاً متدرجة عبر ساعات النهار."
+        title: "المداميك والأحزمة الحجرية",
+        body: "طابق سفلي بحجر جيري خشن وداكن، يعلوه حزام حجري فاتح يفصله عن الطابق العلوي المبني بحجر مشذّب أكثر نعومة وكورنيش علوي."
       },
-      stairs: {
-        title: "الدرج وحركة الانتقال",
-        body: "يربط بين الطابقين داخل فضاء الليوان، ويمكن مشاهدته بوضوح عند رفع السقف أو تفعيل وضع المقطع 3D الداخلي."
+      windows: {
+        title: "الأباجورات البيضاء والشبابيك المقوسة",
+        body: "نوافذ بأقواس نصف دائرية وإطارات حجرية بارزة، مزودة بأباجورات بيضاء أو شبابيك حماية حديدية موزعة بانتظام على الواجهتين."
       },
-      floors: {
-        title: "الطابقان والغرف الجانبية",
-        body: "تتوزع الغرف على جانبي الليوان عبر طابقين؛ جربي سلايدر ارتفاع الطابق وعرض الليوان لمقارنة النسب."
+      liwan: {
+        title: "فضاء الليوان المركزي",
+        body: "القلب الداخلي للبيت؛ فعّلي وضع (مقطع 3D داخلي) وارفعي سقف القرميد لإظهار بلاطة الطابق العلوي وتوزيع الغرف."
       },
       roof: {
-        title: "سقف القرميد المائل",
-        body: "سقف جملوني أحمر بأضلاع قرميد بارزة لتصريف الأمطار، ويمكن رفعه بالسلايدر أو إخفاؤه مؤقتاً لاستكشاف الداخل."
+        title: "سقف القرميد والعلية الوسطى",
+        body: "سقف قرميد فخاري مائل بأربعة سفوح تعلوه علية قرميدية مركزية وجملون حجري مثلث في أعلى الواجهة الأمامية."
       }
     };
 
@@ -768,14 +809,12 @@
     buildHouse(Number(heightSlider.value), Number(liwanWidthSlider.value));
     updateSun(Number(sunSlider.value));
 
-    sunSlider.addEventListener("input", () => {
-      updateSun(Number(sunSlider.value));
-    });
+    sunSlider.addEventListener("input", () => updateSun(Number(sunSlider.value)));
 
     roofSlider.addEventListener("input", () => {
       const pct = Number(roofSlider.value);
       roofVal.textContent = pct + "%";
-      targetRoofOffset = (pct / 100) * 5.8;
+      targetRoofOffset = (pct / 100) * 6.0;
     });
 
     function updateGeometry() {
@@ -879,4 +918,3 @@
   </script>
 </body>
 </html>
-
